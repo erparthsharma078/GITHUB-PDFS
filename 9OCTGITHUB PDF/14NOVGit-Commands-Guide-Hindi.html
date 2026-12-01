@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Commands Complete Guide (Hindi) - JAVA-SCRIPT Repository</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #1e293b;
+      --bg-code: #020617;
+      --accent-cyan: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top right, #172554, var(--bg-primary) 55%);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 25px 15px 60px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* Animated Header Banner */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #064e3b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 36px 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(56, 189, 248, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-cyan);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge.green {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent-emerald);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-info {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-info strong {
+      color: var(--accent-cyan);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin: 35px 0 18px;
+      padding-left: 14px;
+      border-left: 5px solid var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Visual Flowchart Container */
+    .flowchart-wrapper {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .flow-step {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 22px;
+      max-width: 780px;
+      margin: 0 auto;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .flow-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+    }
+
+    .flow-step.step-cyan { border-left: 6px solid var(--accent-cyan); }
+    .flow-step.step-purple { border-left: 6px solid var(--accent-purple); }
+    .flow-step.step-emerald { border-left: 6px solid var(--accent-emerald); }
+    .flow-step.step-amber { border-left: 6px solid var(--accent-amber); }
+    .flow-step.step-rose { border-left: 6px solid var(--accent-rose); }
+
+    .flow-header {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .flow-body {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .flow-arrow {
+      text-align: center;
+      margin: 10px 0;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .flow-arrow span {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      padding: 4px 14px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .arrow-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--accent-emerald);
+    }
+
+    /* Command Cards */
+    .cmd-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .cmd-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .cmd-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .commit-pill {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    /* Code Box with Copy Button */
+    .code-container {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+    }
+
+    .code-container code {
+      font-family: 'Fira Code', Consolas, Monaco, monospace;
+      font-size: 0.94rem;
+      color: #34d399;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-cyan);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .sub-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 14px 0 8px;
+    }
+
+    ul.detail-list {
+      margin-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    ul.detail-list li {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    ul.detail-list li code {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--accent-amber);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.9rem;
+    }
+
+    /* Special Effect Callout */
+    .special-box {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(245, 158, 11, 0.04));
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 8px;
+      padding: 13px 16px;
+      margin: 14px 0;
+    }
+
+    .special-box strong {
+      color: var(--accent-amber);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Two-Column Local vs Remote Impact Grid */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .impact-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .impact-card.local {
+      border-top: 4px solid var(--accent-cyan);
+    }
+
+    .impact-card.remote {
+      border-top: 4px solid var(--accent-emerald);
+    }
+
+    .impact-card.warning {
+      border-top: 4px solid var(--accent-rose);
+    }
+
+    .impact-card h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    /* Summary Table */
+    .table-responsive {
+      overflow-x: auto;
+      background: var(--bg-secondary);
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: #1e293b;
+      color: var(--accent-cyan);
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-color);
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    td code {
+      color: var(--accent-amber);
+      font-family: Consolas, monospace;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0;
+      }
+      .cmd-card, .flowchart-wrapper, .impact-card, .table-responsive, header {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .copy-btn { display: none; }
+      h1, .section-title, .flow-header, .sub-heading, .impact-card h4, td, th {
+        color: #111827 !important;
+      }
+      .flow-body, ul.detail-list li { color: #334155 !important; }
+      .code-container { background: #f1f5f9 !important; border: 1px solid #94a3b8 !important; }
+      .code-container code { color: #065f46 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="badge-row">
+        <span class="badge">📅 तारीख: 14 नवंबर 2026</span>
+        <span class="badge green">🌿 Branch: master</span>
+        <span class="badge">📘 संपूर्ण हिंदी गाइड</span>
+      </div>
+      <h1>Git कमांड्स गाइड: आज के सभी ऑपरेशंस और उनका प्रभाव</h1>
+      <p class="meta-info">
+        <strong>रिपॉजिटरी (Remote):</strong> https://github.com/erparthsharma078/JAVA-SCRIPT.git <br />
+        <strong>लोकल पाथ (Local):</strong> <code>~/Desktop/HTML-CSS/JAVA SCRIPT (master)</code>
+      </p>
+    </header>
+
+    <!-- SECTION 1: FLOWCHART -->
+    <h2 class="section-title">📊 1. संपूर्ण प्रक्रिया का इंटरैक्टिव फ़्लोचार्ट (Flowchart Diagram)</h2>
+    <div class="flowchart-wrapper">
+      
+      <div class="flow-step step-cyan">
+        <div class="flow-header">चरण 1: आपकी लोकल मशीन (Local Computer Folder)</div>
+        <div class="flow-body">
+          आप अपने कंप्यूटर के <code>~/Desktop/HTML-CSS/JAVA SCRIPT (master)</code> फ़ोल्डर में काम कर रहे हैं, जहाँ नई HTML और JS फाइलें बनाई गई हैं।
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Command 1: git add . && git commit -m "Update repository files" && git push</span>
+        <div class="arrow-icon">⬇</div>
+      </div>
+
+      <div class="flow-step step-purple">
+        <div class="flow-header">चरण 2: Staging और Local Commit (Commit ID: 71ff319)</div>
+        <div class="flow-body">
+          • सभी 6 नई फाइलें (<code>14NOV1.html</code>, <code>14NOV2.html</code>, <code>14NOV3.html</code>, <code>14NOV4.html</code>, <code>14NOV5.html</code>, <code>14NOV5.js</code>) Stage हुईं।<br />
+          • कुल <strong>96 insertions (+)</strong> के साथ लोकल Git हिस्ट्री में स्थायी रिकॉर्ड सेव हुआ।
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Git Push (HTTPS के माध्यम से ऑनलाइन ट्रांसफर)</span>
+        <div class="arrow-icon">⬇</div>
+      </div>
+
+      <div class="flow-step step-emerald">
+        <div class="flow-header">चरण 3: रिमोट रिपॉजिटरी अपडेट (GitHub: JAVA-SCRIPT)</div>
+        <div class="flow-body">
+          • <code>7b85a6c..71ff319 master -> master</code><br />
+          • सभी 6 नई फाइलें सीधे आपकी GitHub रिपॉजिटरी की मुख्य सूची (Root Directory) में लाइव अपलोड हो गईं।
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Command 2: mkdir -p 13NOV && git mv 13NOV1.html 13NOV2.html 13NOV3.html r1.jfif r2.jfif 13NOV/ && git commit -m "..." && git push</span>
+        <div class="arrow-icon">⬇</div>
+      </div>
+
+      <div class="flow-step step-amber">
+        <div class="flow-header">चरण 4: नया फ़ोल्डर निर्माण और फाइल मूवमेंट (Commit ID: fb7b0f3)</div>
+        <div class="flow-body">
+          • लोकल और रिमोट दोनों जगह <code>13NOV</code> नाम का नया फ़ोल्डर बना।<br />
+          • 5 फाइलें (<code>13NOV1.html</code>, <code>13NOV2.html</code>, <code>13NOV3.html</code>, <code>r1.jfif</code>, <code>r2.jfif</code>) मुख्य फ़ोल्डर से निकलकर <code>13NOV/</code> फ़ोल्डर के अंदर शिफ्ट हो गईं।
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <span>Command 3: वही git mv कमांड गलती से दोबारा चलाने पर</span>
+        <div class="arrow-icon">⬇</div>
+      </div>
+
+      <div class="flow-step step-rose">
+        <div class="flow-header">चरण 5: त्रुटि संदेश (Fatal Error — कोई नुकसान नहीं)</div>
+        <div class="flow-body">
+          • एरर आया: <code>fatal: bad source, source=13NOV1.html, destination=13NOV/13NOV1.html</code><br />
+          • कारण: फाइलें पहले ही <code>13NOV/</code> में जा चुकी थीं, इसलिए मुख्य फ़ोल्डर में वे दोबारा नहीं मिलीं। डेटा पूरी तरह सुरक्षित है।
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: COMMANDS BREAKDOWN -->
+    <h2 class="section-title">🛠️ 2. आज चलाए गए सभी कमांड्स और उनका विस्तृत विवरण</h2>
+
+    <!-- COMMAND SET 1 -->
+    <div class="cmd-card">
+      <div class="cmd-card-header">
+        <span class="cmd-card-title">🔹 कमांड सेट 1: नई फाइलों को एक ही बार (Single Shot) में GitHub पर भेजना</span>
+        <span class="commit-pill">Commit ID: 71ff319</span>
+      </div>
+
+      <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <code>git add . && git commit -m "Update repository files" && git push</code>
+      </div>
+
+      <div class="sub-heading">📖 प्रत्येक भाग की व्याख्या (Command Explanation):</div>
+      <ul class="detail-list">
+        <li><code>git add .</code> — यह कमांड आपके वर्तमान फ़ोल्डर (<code>JAVA SCRIPT</code>) में मौजूद सभी नई बनाई गई और बदली हुई फाइलों को पहचानता है और उन्हें अपलोड करने के लिए <strong>Staging Area</strong> में तैयार करता है। यहाँ डॉट (<code>.</code>) का अर्थ है "सभी फाइलें"।</li>
+        <li><code>git commit -m "Update repository files"</code> — यह स्टेज की गई फाइलों को एक स्थायी स्नैपशॉट या रिकॉर्ड के रूप में आपकी लोकल रिपॉजिटरी में सेव करता है। <code>-m</code> का अर्थ है <strong>Message</strong>, जिसमें आपने <code>"Update repository files"</code> संदेश लिखा। इससे <strong>6 files changed, 96 insertions(+)</strong> का रिकॉर्ड बना।</li>
+        <li><code>git push</code> — यह कमांड आपके लोकल कंप्यूटर में सेव किए गए कमिट (<code>71ff319</code>) को इंटरनेट के माध्यम से आपकी रिमोट GitHub रिपॉजिटरी (<code>origin/master</code>) पर भेज देता है।</li>
+      </ul>
+
+      <div class="special-box">
+        <strong>⭐ विशेष प्रभाव (Special Effect — <code>&&</code> ऑपरेटर की शक्ति):</strong>
+        तीन अलग-अलग कमांड्स को बार-बार लिखने के बजाय <code>&&</code> (Logical AND) का उपयोग किया गया है। इसका विशेष प्रभाव यह है कि तीनों कमांड एक के बाद एक क्रम में (Sequential) चलते हैं—अगला कमांड तभी चलेगा जब पिछला कमांड बिना किसी त्रुटि के सफलतापूर्वक पूरा हो जाए।
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-card local">
+          <h4>💻 Local (आपके कंप्यूटर) पर प्रभाव:</h4>
+          <p>आपके कंप्यूटर के लोकल Git डेटाबेस में <code>14NOV1.html</code>, <code>14NOV2.html</code>, <code>14NOV3.html</code>, <code>14NOV4.html</code>, <code>14NOV5.html</code> और <code>14NOV5.js</code> का नया वर्ज़न (Commit <code>71ff319</code>) जुड़ गया और वर्किंग डायरेक्टरी क्लीन हो गई।</p>
+        </div>
+        <div class="impact-card remote">
+          <h4>☁️ Remote (GitHub) पर प्रभाव:</h4>
+          <p>GitHub रिपॉजिटरी अपडेट होकर <code>7b85a6c</code> से <code>71ff319</code> पर पहुँच गई। रिपॉजिटरी के मुख्य पेज (Root Directory) पर ये सभी 6 नई फाइलें लाइव दिखने लगीं।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMAND SET 2 -->
+    <div class="cmd-card">
+      <div class="cmd-card-header">
+        <span class="cmd-card-title">🔹 कमांड सेट 2: नया फ़ोल्डर बनाना और पुरानी फाइलों को उसके अंदर मूव करना</span>
+        <span class="commit-pill">Commit ID: fb7b0f3</span>
+      </div>
+
+      <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <code>mkdir -p 13NOV && git mv 13NOV1.html 13NOV2.html 13NOV3.html r1.jfif r2.jfif 13NOV/ && git commit -m "Move 13NOV files and images into 13NOV folder" && git push</code>
+      </div>
+
+      <div class="sub-heading">📖 प्रत्येक भाग की व्याख्या (Command Explanation):</div>
+      <ul class="detail-list">
+        <li><code>mkdir -p 13NOV</code> — <strong>Make Directory:</strong> यह कमांड आपके लोकल प्रोजेक्ट के अंदर <code>13NOV</code> नाम का एक नया फ़ोल्डर बनाता है। <code>-p</code> फ्लैग सुनिश्चित करता है कि यदि फ़ोल्डर पहले से मौजूद हो तो कोई एरर न आए।</li>
+        <li><code>git mv 13NOV1.html 13NOV2.html 13NOV3.html r1.jfif r2.jfif 13NOV/</code> — <strong>Git Move:</strong> यह कमांड पांचों फाइलों को मुख्य फ़ोल्डर से उठाकर नए बने <code>13NOV/</code> फ़ोल्डर के अंदर डालता है और साथ ही Git को बताता है कि इन फाइलों का स्थान बदला गया है (Staging अपने आप हो जाती है)।</li>
+        <li><code>git commit -m "Move 13NOV files and images into 13NOV folder"</code> — यह फाइलों के नए पते (Rename/Move) को लोकल हिस्ट्री में कमिट <code>fb7b0f3</code> के रूप में दर्ज करता है। टर्मिनल में <code>rename 13NOV1.html => 13NOV/13NOV1.html (100%)</code> दिखना इसी का प्रमाण है।</li>
+        <li><code>git push</code> — यह इस नए फ़ोल्डर स्ट्रक्चर को GitHub पर अपलोड कर देता है।</li>
+      </ul>
+
+      <div class="special-box">
+        <strong>⭐ विशेष प्रभाव (Special Effect — Git में फ़ोल्डर बनाने का नियम):</strong>
+        Git कभी भी किसी खाली फ़ोल्डर (Empty Folder) को ट्रैक या GitHub पर अपलोड नहीं करता। लेकिन जैसे ही आपने <code>git mv</code> के ज़रिए पांचों फाइलों को <code>13NOV/</code> फ़ोल्डर में डाला और पुश किया, GitHub पर अपने आप <strong><code>13NOV</code> नाम का फ़ोल्डर बन गया</strong> और फाइलों का पूरा पुराना इतिहास (History) भी 100% सुरक्षित रहा।
+      </div>
+
+      <div class="impact-grid">
+        <div class="impact-card local">
+          <h4>💻 Local (आपके कंप्यूटर) पर प्रभाव:</h4>
+          <p>आपके डेस्कटॉप के <code>JAVA SCRIPT</code> फ़ोल्डर के अंदर <code>13NOV</code> नाम का सब-फ़ोल्डर बन गया और पांचों फाइलें मुख्य जगह से हटकर उस फ़ोल्डर के अंदर व्यवस्थित हो गईं।</p>
+        </div>
+        <div class="impact-card remote">
+          <h4>☁️ Remote (GitHub) पर प्रभाव:</h4>
+          <p>GitHub रिपॉजिटरी के सबसे ऊपर नीले आइकन के साथ <code>13NOV</code> फ़ोल्डर दिखने लगा। मुख्य सूची से <code>13NOV1-3.html</code> और <code>r1-r2.jfif</code> हटकर इस नए फ़ोल्डर के अंदर चली गईं।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMAND SET 3 -->
+    <div class="cmd-card">
+      <div class="cmd-card-header">
+        <span class="cmd-card-title">🔹 कमांड सेट 3: उसी कमांड को दोबारा चलाने पर आया एरर</span>
+        <span class="commit-pill" style="background: rgba(244,63,94,0.2); border-color: #f43f5e; color: #fecdd3;">Status: Fatal Error</span>
+      </div>
+
+      <div class="code-container">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <code>mkdir -p 13NOV && git mv 13NOV1.html 13NOV2.html 13NOV3.html r1.jfif r2.jfif 13NOV/ && git commit -m "Move 13NOV files and images into 13NOV folder" && git push</code>
+      </div>
+
+      <div class="sub-heading">⚠️ टर्मिनल का आउटपुट:</div>
+      <div class="code-container" style="border-color: #f43f5e;">
+        <code style="color: #fda4af;">fatal: bad source, source=13NOV1.html, destination=13NOV/13NOV1.html</code>
+      </div>
+
+      <div class="sub-heading">📖 कारण और व्याख्या:</div>
+      <ul class="detail-list">
+        <li><code>mkdir -p 13NOV</code> तो सफलतापूर्वक चल गया (क्योंकि <code>-p</code> लगा था), लेकिन जैसे ही अगला कमांड <code>git mv 13NOV1.html ...</code> चला, Git को मुख्य फ़ोल्डर में <code>13NOV1.html</code> नाम की कोई फाइल नहीं मिली।</li>
+        <li>ऐसा इसलिए हुआ क्योंकि आप पहली बार में ही इन सभी फाइलों को सफलतापूर्वक <code>13NOV/</code> फ़ोल्डर के अंदर भेज चुके थे।</li>
+        <li>चूँकि <code>&&</code> ऑपरेटर लगा था, इसलिए <code>git mv</code> पर एरर आते ही आगे के <code>git commit</code> और <code>git push</code> कमांड अपने आप रुक गए।</li>
+      </ul>
+
+      <div class="impact-grid">
+        <div class="impact-card warning">
+          <h4>💻 Local और ☁️ Remote पर प्रभाव:</h4>
+          <p><strong>शून्य प्रभाव (No Harm):</strong> इस कमांड के रुक जाने से न तो आपके कंप्यूटर की किसी फाइल को कोई नुकसान हुआ और न ही GitHub रिपॉजिटरी में कोई गलत बदलाव हुआ। आपकी रिपॉजिटरी पूरी तरह सही अवस्था (<code>fb7b0f3</code>) में है।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SUMMARY TABLE -->
+    <h2 class="section-title">📋 3. आज के सभी कमांड्स की संक्षिप्त तुलना तालिका (Quick Summary Table)</h2>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>क्रम</th>
+            <th>चलाया गया मुख्य कमांड</th>
+            <th>Commit ID</th>
+            <th>Local (कंप्यूटर) पर प्रभाव</th>
+            <th>Remote (GitHub) पर प्रभाव</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><code>git add . && git commit ... && git push</code></td>
+            <td><code>71ff319</code></td>
+            <td>6 नई फाइलें (<code>14NOV1-5.html</code>, <code>14NOV5.js</code>) लोकल हिस्ट्री में सेव हुईं।</td>
+            <td>सभी 6 नई फाइलें GitHub के मुख्य पेज पर लाइव अपलोड हो गईं।</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>mkdir -p 13NOV && git mv ... && git commit ... && git push</code></td>
+            <td><code>fb7b0f3</code></td>
+            <td><code>13NOV</code> फ़ोल्डर बना और 5 फाइलें (<code>13NOV1-3</code>, <code>r1-r2.jfif</code>) उसमें शिफ्ट हुईं।</td>
+            <td>GitHub पर <code>13NOV</code> नाम का नया फ़ोल्डर बना और पांचों फाइलें उसके अंदर चली गईं।</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>mkdir -p 13NOV && git mv ...</code> (दोबारा चलाने पर)</td>
+            <td><em>कोई नहीं</em></td>
+            <td><code>fatal: bad source</code> एरर आया और कमांड रुक गया (कोई बदलाव नहीं)।</td>
+            <td>कोई बदलाव नहीं हुआ; रिपॉजिटरी सुरक्षित रही।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p>तैयार किया गया: आपके पर्सनल AI सहयोगी द्वारा • Git & GitHub Workflow Reference (Hindi)</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyCode(button) {
+      const codeText = button.nextElementSibling.innerText;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const originalText = button.innerText;
+        button.innerText = "Copied!";
+        button.style.background = "#10b981";
+        button.style.color = "#020617";
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.style.background = "#1e293b";
+          button.style.color = "#e2e8f0";
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

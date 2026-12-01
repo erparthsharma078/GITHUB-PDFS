@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>गिट और गिटहब मास्टरक्लास - आज के नोट्स (पार्थ शर्मा)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+        h1, h2, h3 {
+            color: #16a085;
+            border-bottom: 2px solid #1abc9c;
+            padding-bottom: 5px;
+        }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; }
+        .box {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: #edf2f7;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #d63031;
+        }
+        pre code {
+            background: transparent;
+            color: #e2e8f0;
+            padding: 0;
+        }
+        .diagram {
+            background: #1a202c;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            white-space: pre;
+            text-align: center;
+            font-size: 13px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>गिट और गिटहब मास्टरक्लास: आज के अपडेट्स और गाइड्स</h1>
+    <p style="text-align: center;"><strong>डेवलपर:</strong> पार्थ शर्मा &nbsp;|&nbsp; <strong>दिनांक:</strong> 23 अक्टूबर 2026</p>
+
+    <!-- भाग 1 -->
+    <div class="box">
+        <h2>1. गिट आर्किटेक्चर और विजुअलाइजेशन (लोकल बनाम रिमोट)</h2>
+        <p>यह समझना बेहद आवश्यक है कि हमारे लैपटॉप पर किया गया कोड गिटहब सर्वर (क्लाउड) तक कैसे पहुंचता है:</p>
+        <div class="diagram">
+[ आपका लैपटॉप (लोकल सिस्टम) ]               [ गिटहब सर्वर (क्लाउड / रिमोट) ]
+------------------------------               ----------------------------------
+वर्किंग डायरेक्टरी (आपकी फाइलें)                            
+       │                                            
+       ▼ (git add)                                  
+स्टेजिंग एरिया (कमिट के लिए तैयार फाइलें)               
+       │                                            
+       ▼ (git commit)                               
+लोकल गिट डेटाबेस (.git) ──(git push)──────────────► रिमोट रिपॉजिटरी (master)
+        </div>
+    </div>
+
+    <!-- भाग 2 -->
+    <div class="box">
+        <h2>2. जावास्क्रिप्ट फोल्डर में नई फाइलों ("23OCT1.html", "23OCT2.html") को भेजना</h2>
+        <h3>कमांड की आवश्यकता क्यों पड़ी?</h3>
+        <p>जब हम किसी मौजूदा लोकल रिपॉजिटरी (जैसे <code>JAVA SCRIPT</code>) में नए कोड या फाइलें बनाते हैं, तो उन्हें गिटहब की संबंधित रिमोट रिपॉजिटरी (<code>JAVA-SCRIPT</code>) तक पहुंचाने के लिए ट्रैक, कमिट और पुश करने की आवश्यकता होती है।</p>
+        
+        <h3>कमांड्स का क्रम (एक ही बार में चलाने के लिए):</h3>
+        <pre><code>git add 23OCT1.html 23OCT2.html && git commit -m "Add 23OCT1 and 23OCT2 files" && git push origin master --force</code></pre>
+
+        <h3>लोकल और रिमोट पर असर (Impact):</h3>
+        <ul>
+            <li><strong>लोकल असर:</strong> दोनों नई फाइलें गिट की निगरानी (Staging Area) में आ गईं और लोकल डेटाबेस में उनका नया कमिट दर्ज हो गया।</li>
+            <li><strong>रिमोट असर:</strong> गिटहब पर मौजूद <code>JAVA-SCRIPT</code> रिमोट रिपॉजिटरी में दोनों फाइलें सफलता पूर्वक अपलोड हो गईं।</li>
+        </ul>
+    </div>
+
+    <!-- भाग 3 -->
+    <div class="box">
+        <h2>3. डेस्कटॉप से पाइथन फाइल ("23OCT.py") को "Learning-Python" रिपॉजिटरी पर भेजना</h2>
+        <h3>कमांड की आवश्यकता क्यों पड़ी?</h3>
+        <p>जब हम बिल्कुल नए स्थान (जैसे सीधे Desktop फोल्डर) से किसी फाइल को एक नई स्वतंत्र गिटहब रिपॉजिटरी पर भेजना चाहते हैं, तो हमें वहां शुरुआत से गिट इनिशियलाइज (<code>git init</code>) करने, रिमोट यूआरएल जोड़ने और पुश करने की आवश्यकता होती है।</p>
+        
+        <h3>कमांड्स का क्रम (एक ही बार में चलाने के लिए):</h3>
+        <pre><code>cd ~/Desktop && git init && git add 23OCT.py && git commit -m "Initial commit for Learning-Python repository" && git branch -M master && git remote add origin https://github.com/erparthsharma078/Learning-Python.git && git push -u origin master --force</code></pre>
+
+        <h3>लोकल और रिमोट पर असर (Impact):</h3>
+        <ul>
+            <li><strong>लोकल असर:</strong> डेस्कटॉप पर एक नया <code>.git</code> फोल्डर बन गया जिससे पूरा डेस्कटॉप फोल्डर एक लोकल गिट रिपॉजिटरी बन गया और पाइथन फाइल कमिट हो गई।</li>
+            <li><strong>रिमोट असर:</strong> गिटहब सर्वर पर <code>Learning-Python</code> रिपॉजिटरी के साथ <code>23OCT.py</code> फाइल सुरक्षित रूप से जुड़ गई और सिंक हो गई।</li>
+        </ul>
+    </div>
+
+</body>
+</html>

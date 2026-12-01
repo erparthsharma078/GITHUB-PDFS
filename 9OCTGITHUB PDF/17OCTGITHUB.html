@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Master Guide & Explanation - PGDFE/BPL/1</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --code-bg: #1e293b;
+            --success-bg: #f0fdf4;
+            --success-border: #22c55e;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 4px solid var(--accent);
+            padding-bottom: 1rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+        h2 {
+            color: var(--accent);
+            margin-top: 2.5rem;
+            font-size: 1.4rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 10px;
+        }
+        p, li {
+            font-size: 1.05rem;
+        }
+        pre {
+            background-color: var(--code-bg);
+            color: #38bdf8;
+            padding: 1.2rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+        .flow-box {
+            background-color: #eff6ff;
+            border: 2px dashed var(--accent);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        .tip-box {
+            background-color: var(--success-bg);
+            border-left: 6px solid var(--success-border);
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .command-title {
+            font-weight: bold;
+            color: #1e3a8a;
+            background: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Git Syncing & Non-Fast-Forward Master Guide</h1>
+    <p class="subtitle">सेंटर: भोपाल | बैच: PGDFE/BPL/1 | फैकल्टी: राजेश मिश्रा | छात्र: पार्थ शर्मा</p>
+
+    <h2>1. समस्या क्या थी? (Why Non-Fast-Forward Error Occurred?)</h2>
+    <p>जब आपने अपना कोड <code>git push origin master</code> किया, तो टर्मिनल पर एरर आया कि आपकी लोकल ब्रांच रिमोट (GitHub) से पीछे है। ऐसा तब होता है जब रिमोट सर्वर पर कुछ बदलाव पहले से मौजूद हों जो आपके कंप्यूटर पर नहीं थे। सुरक्षा के लिए Git ने डायरेक्ट पुश करने से मना कर दिया ताकि पुराना डेटा डिलीट न हो।</p>
+
+    <h2>2. कमांड्स की सही सीक्वेंस और उनका विस्तृत हिंदी विवरण</h2>
+
+    <h3>Step A: लोकल बदलावों को तैयार करना और कमिट करना</h3>
+    <pre>git add .
+git commit -m "Update attendance and sync repository"</pre>
+    <ul>
+        <li><b>जरूरत (Need):</b> अपनी नई फाइलों और बदलावों को Git की निगरानी में लाना और सेव करना।</li>
+        <li><b>लोकल पर असर:</b> फाइलें Staged हो जाती हैं और एक नया लोकल कमिट बन जाता है।</li>
+        <li><b>रिमोट पर असर:</b> अभी रिमोट पर कोई प्रभाव नहीं पड़ता।</li>
+    </ul>
+
+    <h3>Step B: रिमोट और लोकल की हिस्ट्री को जोड़ना (Pull with Strategy)</h3>
+    <pre>git pull origin master --allow-unrelated-histories --strategy-option theirs</pre>
+    <ul>
+        <li><b>जरूरत (Need):</b> रिमोट और लोकल की अलग-अलग हिस्ट्री को आपस में मिलाना (Merge करना)।</li>
+        <li><b>उपयोग (Use):</b> <span class="command-title">--allow-unrelated-histories</span> अलग इतिहास वाली फाइलों को जोड़ने देता है, और <span class="command-title">--strategy-option theirs</span> कॉन्फ्लिक्ट होने पर रिमोट (GitHub) वाले डेटा को प्राथमिकता देता है।</li>
+        <li><b>लोकल पर असर:</b> रिमोट का कोड आपके लोकल प्रोजेक्ट में डाउनलोड और मर्ज हो जाता है।</li>
+    </ul>
+
+    <h3>Step C: ऑथर (Author) की जानकारी सेट करना और कमिट सुधारना</h3>
+    <pre>git config --global user.name "PARTH-SHARMA"
+git config --global user.email "erparthsharma078@gmail.com"
+git commit --amend --reset-author --no-edit</pre>
+    <ul>
+        <li><b>जरूरत (Need):</b> कमिट पर सही नाम और ईमेल दर्ज रहे, यह सुनिश्चित करना और पिछले मर्ज कमिट को अपडेट करना।</li>
+        <li><b>लोकल पर असर:</b> पिछले कमिट पर आपका सही नाम और ईमेल अपडेट हो जाता है।</li>
+    </ul>
+
+    <h3>Step D: फोर्स पुश से रिमोट को सिंक करना</h3>
+    <pre>git push origin master --force</pre>
+    <ul>
+        <li><b>जरूरत (Need):</b> रिमोट सर्वर की पुरानी स्थिति को अपने इस नए, व्यवस्थित लोकल कोड से पूरी तरह ओवरराइट करके सिंक करना।</li>
+        <li><b>रिमोट पर असर:</b> रिमोट की पुरानी ब्रांच का इतिहास आपके लेटेस्ट लोकल कोड से बदल (Overwrite) जाता है और दोनों पूरी तरह सिंक हो जाते हैं।</li>
+    </ul>
+
+    <h2>3. विजुअल फ्लो आरेख (Visual Architecture Flow)</h2>
+    <div class="flow-box">
+        <p><b>[ Remote GitHub ]</b> <i>---> (रिमोट ब्रांच आगे है)</i></p>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^</p>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(git push rejected)</i></p>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v</p>
+        <p><b>[ Local PC Work ]</b> <i><--- [ git pull --strategy-option theirs ] (मर्ज किया गया)</i></p>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|</p>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v</p>
+        <p><b>[ git push origin master --force ]</b> <i>---> (सफलतापूर्वक सिंक हो गया!)</i></p>
+    </div>
+
+    <h2>4. याद रखने की आसान ट्रिक्स (Memory Triggers)</h2>
+    <div class="tip-box">
+        <ul>
+            <li><b>Pull = खींचना:</b> जब रिमोट आगे निकल जाए, तो पहले डेटा खींच कर अपने पास लाओ।</li>
+            <li><b>Theirs = उनका:</b> जब फाइलों में मतभेद (Conflict) हो, तो "उनका" (रिमोट का) कोड मान लो।</li>
+            <li><b>Force = ज़बरदस्ती:</b> जब पुराना इतिहास हटाकर अपनी बात मनवानी हो, तब <code>--force</code> का उपयोग होता है।</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

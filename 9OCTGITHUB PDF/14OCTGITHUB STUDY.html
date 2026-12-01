@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Incident Post-Mortem & Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        code {
+            background: #eef2f3;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c7254e;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        pre code {
+            background: transparent;
+            color: #f8f8f2;
+        }
+        .warning {
+            background: #ffefc6;
+            border-left: 5px solid #f0ad4e;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>गिट (Git) घटना और सुरक्षा मार्गदर्शिका (Incident Guide)</h1>
+        
+        <h2>1. पिछले 1 घंटे में क्या हुआ? (Summary)</h2>
+        <p><strong>उद्देश्य:</strong> आप अपने <code>13OCT2026</code> लोकल फोल्डर को गिट बश (Git Bash) के माध्यम से अपनी रिमोट गिटहब रिपॉजिटरी [Learning-Python](https://github.com/erparthsharma078/Learning-Python) पर अपलोड करना चाहते थे।</p>
+        <p><strong>गलती:</strong> कमांड चलाते समय टर्मिनल का डायरेक्टरी पाथ गलती से प्रोजेक्ट फोल्डर से बाहर निकलकर यूजर प्रोफाइल रूट डायरेक्टरी (<code>C:/Users/parth</code>) पर चला गया था।</p>
+        <p><strong>नतीजा:</strong> रूट लेवल पर <code>git init</code> चलाने के कारण गलती से पूरे यूजर प्रोफाइल पर गिट ट्रैक शुरू हो गया था।</p>
+        <p><strong>क्या डेस्कटॉप फाइलें सुरक्षित हैं?</strong> <strong>हाँ, 100% सुरक्षित हैं।</strong> कोई भी फाइल गिटहब पर अपलोड या पुश नहीं हुई थी क्योंकि रिमोट लिंक न होने के कारण पुश कमांड फेल हो गया था।</p>
+        <p><strong>सुधार:</strong> <code>cd ~ && rm -rf .git</code> कमांड चलाकर उस गलत ट्रैकिंग फाइल को सुरक्षित रूप से हटा दिया गया है।</p>
+
+        <div class="warning">
+            <strong>सुरक्षा नोट:</strong> आपकी डेस्कटॉप फाइलें और अन्य रिपॉजिटरी जैसे [HTML-CSS](https://github.com/erparthsharma078/HTML-CSS) पूरी तरह सुरक्षित हैं।
+        </div>
+
+        <h2>2. लोकल और रिमोट गिट आर्किटेक्चर (Workflow Visualization)</h2>
+        <pre>
++------------------------------------------------------------+
+|                       LOCAL MACHINE                        |
+|                                                            |
+|  [ Working Directory ]                                     |
+|    └── 13OCT2026 Folder (Your Python Code)                 |
+|             │                                              |
+|             ▼  (git add .)                                 |
+|  [ Staging Area (Index) ]                                  |
+|             │                                              |
+|             ▼  (git commit -m "...")                       |
+|  [ Local `.git` Repository ]                               |
++-----------------------------│------------------------------+
+                              │
+                              ▼  (git push -u origin master)
++------------------------------------------------------------+
+|                       REMOTE REPOSITORY                    |
+|                                                            |
+|  [ GitHub: Learning-Python ]                               |
+|    └── master branch (Receives synced code safely)         |
++------------------------------------------------------------+
+        </pre>
+
+        <h2>3. भविष्य के लिए सुरक्षित स्टेप-बाय-स्टेप कमांड्स</h2>
+        <p>अगली बार फोल्डर अपलोड करने के लिए इन कमांड्स का उपयोग करें:</p>
+        <pre><code># स्टेप 1: सही फोल्डर में जाएं
+cd /c/Users/parth/Desktop/13OCT2026
+
+# स्टेप 2: गिट इनिशियलाइज करें और रिमोट लिंक करें
+git init && git remote add origin https://github.com/erparthsharma078/Learning-Python.git
+
+# स्टेप 3: फाइलें जोड़ें, कमिट करें और पुश करें
+git add . && git commit -m "Add 13OCT2026 folder" && git branch -M master && git push -u origin master</code></pre>
+    </div>
+</body>
+</html>

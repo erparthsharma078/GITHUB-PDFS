@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>आज की सीख: Git Bash, CMD, PowerShell और Local vs Remote प्रभाव (Hindi Guide)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --secondary: #0f766e;
+      --accent: #b45309;
+      --purple: #6d28d9;
+      --rose: #be123c;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 50%, #fefce8 100%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      background: linear-gradient(120deg, #1e3a8a, #0f766e, #6d28d9);
+      color: #fff;
+      padding: 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      margin-bottom: 24px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+
+    header.hero p {
+      margin: 6px 0;
+      opacity: 0.95;
+      font-size: 1.02rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.42rem;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #e2e8f0;
+    }
+
+    h2.blue { border-color: var(--primary); color: var(--primary); }
+    h2.teal { border-color: var(--secondary); color: var(--secondary); }
+    h2.amber { border-color: var(--accent); color: var(--accent); }
+    h2.purple { border-color: var(--purple); color: var(--purple); }
+    h2.rose { border-color: var(--rose); color: var(--rose); }
+
+    h3 {
+      margin: 18px 0 8px 0;
+      color: #0f172a;
+      font-size: 1.12rem;
+    }
+
+    .callout {
+      border-left: 5px solid var(--primary);
+      background: #eff6ff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+
+    .callout.warn {
+      border-left-color: var(--accent);
+      background: #fffbeb;
+    }
+
+    .callout.success {
+      border-left-color: var(--secondary);
+      background: #f0fdfa;
+    }
+
+    .callout.danger {
+      border-left-color: var(--rose);
+      background: #fff1f2;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      border: 1px solid #1e293b;
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .mini-box.cmd { border-top: 5px solid #d97706; }
+    .mini-box.ps { border-top: 5px solid #2563eb; }
+    .mini-box.bash { border-top: 5px solid #0d9488; }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      section.card, header.hero {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>आज की पूरी सीख: Git Bash, CMD, PowerShell और Local vs Remote प्रभाव</h1>
+      <p><strong>विषय:</strong> <code>27NOV</code> फोल्डर व <code>27NOV*.html</code> फाइलों को <code>26NOV</code> में रीनेम करना, शेल कमांड्स के अंतर, तथा Local और GitHub Remote पर प्रभाव</p>
+      <p><strong>रिपॉजिटरी:</strong> <code>erparthsharma078/JAVA-SCRIPT</code> (Branch: <code>master</code>) | <strong>दिनांक:</strong> 26 नवंबर 2026</p>
+      <div class="badge-row">
+        <span class="badge">Git Bash (MINGW64)</span>
+        <span class="badge">Windows CMD (cmd.exe)</span>
+        <span class="badge">PowerShell</span>
+        <span class="badge">Local vs Remote Effect</span>
+        <span class="badge">Flowchart & Commands</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1: TODAY'S EXACT WORK & ERROR -->
+    <section class="card">
+      <h2 class="blue">1. आज हमने क्या किया और CMD में एरर क्यों आई?</h2>
+      <p>
+        गलती से फोल्डर का नाम <code>27NOV</code> और फाइलों के नाम <code>27NOV1.html</code> से <code>27NOV4.html</code> रख दिए गए थे, जिन्हें सही करके <code>26NOV</code> और <code>26NOV1.html</code> से <code>26NOV4.html</code> करना था।
+      </p>
+
+      <div class="callout danger">
+        <strong>CMD में मिली त्रुटि:</strong> <code>f was unexpected at this time.</code><br />
+        <strong>कारण:</strong> आपने पहली बार कमांड <strong>Windows Command Prompt (cmd.exe)</strong> में चलाई थी, जबकि <code>for f in 27NOV*.html; do ...</code> एक <strong>Unix/Bash shell loop</strong> है। CMD को Bash का <code>for ... do ... done</code> सिंटैक्स समझ नहीं आता। साथ ही, टर्मिनल पहले से ही <code>NOVEMBER JAVA-SCRIPT</code> के अंदर था, इसलिए दोबारा <code>cd "NOVEMBER JAVA-SCRIPT"</code> लिखने पर पाथ गलत हो रहा था।
+      </div>
+
+      <h3>सफल हुई सिंगल-शॉट Git Bash कमांड:</h3>
+      <pre><code>git mv 27NOV 26NOV && cd 26NOV && for f in 27NOV*.html; do git mv "$f" "${f/27NOV/26NOV}"; done && cd ../.. && git commit -m "Rename 27NOV folder and files to 26NOV" && git push origin master</code></pre>
+
+      <h3>इस कमांड का चरण-दर-चरण अर्थ:</h3>
+      <ul>
+        <li><code>git mv 27NOV 26NOV</code>: Git के माध्यम से फोल्डर का नाम <code>27NOV</code> से <code>26NOV</code> करता है और rename को stage करता है।</li>
+        <li><code>cd 26NOV</code>: नए <code>26NOV</code> फोल्डर के अंदर जाता है।</li>
+        <li><code>for f in 27NOV*.html; do git mv "$f" "${f/27NOV/26NOV}"; done</code>: मैच होने वाली हर HTML फाइल का नाम बदलता है (जैसे <code>27NOV1.html</code> → <code>26NOV1.html</code>) और Git को बताता है कि फाइल रीनेम हुई है।</li>
+        <li><code>cd ../..</code>: दो स्तर ऊपर जाकर <code>JAVA SCRIPT</code> रूट फोल्डर में वापस आता है।</li>
+        <li><code>git commit -m "Rename 27NOV folder and files to 26NOV"</code>: बदलाव को लोकल हिस्ट्री में कमिट <code>ce686f3</code> के रूप में सेव करता है।</li>
+        <li><code>git push origin master</code>: लोकल कमिट <code>ce686f3</code> को GitHub के <code>origin/master</code> ब्रांच पर भेजता है।</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2: FLOWCHART -->
+    <section class="card">
+      <h2 class="teal">2. फ्लोचार्ट: कमांड चलाने से लेकर GitHub Remote अपडेट होने तक की प्रक्रिया</h2>
+      <p>नीचे दिया गया फ्लोचार्ट दिखाता है कि आपकी कमांड ने शेल, लोकल वर्किंग ट्री, Git Staging/Commit और GitHub Remote को कैसे प्रभावित किया:</p>
+
+      <div class="diagram-box">
+        <svg width="980" height="540" viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+            </marker>
+          </defs>
+
+          <!-- Step 1 -->
+          <rect x="330" y="15" width="320" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+          <text x="490" y="38" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">1. शेल चुनें: Git Bash (MINGW64)</text>
+          <text x="490" y="57" text-anchor="middle" font-size="12" fill="#1e40af">Bash लूप और Unix-स्टाइल पथ का समर्थन</text>
+
+          <line x1="490" y1="67" x2="490" y2="100" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 2 -->
+          <rect x="250" y="100" width="480" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+          <text x="490" y="124" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">2. git mv 27NOV 26NOV + HTML फाइलों का रीनेम</text>
+          <text x="490" y="144" text-anchor="middle" font-size="12" fill="#78350f">Local Working Directory में नाम बदलते हैं + Git Index (Stage) में 100% Rename दर्ज होता है</text>
+
+          <line x1="490" y1="156" x2="490" y2="192" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 3 -->
+          <rect x="290" y="192" width="400" height="52" rx="10" fill="#e0e7ff" stroke="#4338ca" stroke-width="2" />
+          <text x="490" y="215" text-anchor="middle" font-size="14" font-weight="bold" fill="#312e81">3. cd ../.. (डायरेक्टरी नेविगेशन)</text>
+          <text x="490" y="234" text-anchor="middle" font-size="12" fill="#3730a3">केवल Local Terminal का वर्तमान फोल्डर बदलता है (Remote पर कोई असर नहीं)</text>
+
+          <line x1="490" y1="244" x2="490" y2="280" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 4 -->
+          <rect x="240" y="280" width="500" height="58" rx="10" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2" />
+          <text x="490" y="304" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">4. git commit -m "Rename 27NOV folder and files to 26NOV"</text>
+          <text x="490" y="324" text-anchor="middle" font-size="12" fill="#5b21b6">Local Repository (.git) में नया Snapshot/Commit [ce686f3] बनता है</text>
+
+          <line x1="490" y1="338" x2="490" y2="374" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 5 -->
+          <rect x="270" y="374" width="440" height="56" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+          <text x="490" y="398" text-anchor="middle" font-size="14" font-weight="bold" fill="#115e59">5. git push origin master</text>
+          <text x="490" y="418" text-anchor="middle" font-size="12" fill="#134e4a">Local commit [ce686f3] को GitHub के origin/master पर अपलोड करता है</text>
+
+          <line x1="490" y1="430" x2="490" y2="466" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 6 -->
+          <rect x="220" y="466" width="540" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+          <text x="490" y="490" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">6. अंतिम परिणाम: Local और GitHub Remote दोनों सिंक (Synced)</text>
+          <text x="490" y="510" text-anchor="middle" font-size="12" fill="#166534">27NOV की जगह 26NOV व 26NOV1.html–26NOV4.html दिखते हैं और पुरानी हिस्ट्री सुरक्षित रहती है</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LOCAL VS REMOTE EFFECT -->
+    <section class="card">
+      <h2 class="purple">3. कमांड्स का Local और Remote पर क्या असर पड़ता है?</h2>
+      <p>
+        Git में <strong>Local</strong> (आपके कंप्यूटर का फोल्डर और <code>.git</code> डेटाबेस) और <strong>Remote</strong> (GitHub पर होस्टेड रिपॉजिटरी <code>origin</code>) अलग-अलग होते हैं। जब तक <code>git push</code> नहीं चलता, बदलाव केवल Local में रहते हैं।
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>कमांड / चरण</th>
+            <th>Local मशीन पर प्रभाव</th>
+            <th>Remote (GitHub <code>origin/master</code>) पर प्रभाव</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>git mv 27NOV 26NOV</code> व फाइल रीनेम</td>
+            <td>आपके डिस्क पर फोल्डर व फाइलों के नाम तुरंत बदल जाते हैं और Git Staging Area में rename (100% similarity) दर्ज होता है।</td>
+            <td><strong>कोई बदलाव नहीं।</strong> GitHub पर अभी भी पुराना नाम ही रहता है।</td>
+          </tr>
+          <tr>
+            <td><code>cd 26NOV</code> और <code>cd ../..</code></td>
+            <td>केवल मौजूदा टर्मिनल सेशन का वर्तमान कार्य-फोल्डर (Current Working Directory) बदलता है।</td>
+            <td><strong>कोई बदलाव नहीं।</strong> यह केवल लोकल नेविगेशन है।</td>
+          </tr>
+          <tr>
+            <td><code>git commit -m "..."</code></td>
+            <td>Local <code>.git</code> हिस्ट्री में नया कमिट <code>ce686f3</code> जुड़ जाता है और <code>HEAD</code> आगे बढ़ता है।</td>
+            <td><strong>कोई बदलाव नहीं।</strong> Remote अभी भी पुराने कमिट <code>041d966</code> पर होता है।</td>
+          </tr>
+          <tr>
+            <td><code>git push origin master</code></td>
+            <td>Local ब्रांच <code>master</code> का <code>origin/master</code> ट्रैकिंग संदर्भ अपडेट हो जाता है।</td>
+            <td><strong>बदलाव लाइव होते हैं:</strong> <code>041d966..ce686f3</code> पुश होकर GitHub पर <code>26NOV</code> फोल्डर व नई फाइलें दिखने लगती हैं।</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout success">
+        <strong><code>git mv</code> का बड़ा फायदा:</strong> सामान्य फाइल डिलीट करके नई फाइल बनाने के बजाय <code>git mv</code> इस्तेमाल करने से Git फाइल रीनेम को पहचान लेता है, जिससे उस फाइल की पिछली कमिट हिस्ट्री बनी रहती है।
+      </div>
+    </section>
+
+    <!-- SECTION 4: DIFFERENCES BETWEEN CMD, POWERSHELL AND GIT BASH -->
+    <section class="card">
+      <h2 class="amber">4. Git Bash vs Windows CMD vs PowerShell — मुख्य अंतर</h2>
+
+      <div class="grid-3">
+        <div class="mini-box cmd">
+          <h3>Windows CMD (<code>cmd.exe</code>)</h3>
+          <p>Windows का पुराना कमांड इंटरप्रेटर है। मुख्य रूप से बैच फाइल्स (<code>.bat</code> / <code>.cmd</code>) और साधारण विंडोज कमांड्स के लिए उपयोग होता है।</p>
+          <ul>
+            <li><strong>आउटपुट प्रकार:</strong> Plain Text (सादा टेक्स्ट)।</li>
+            <li><strong>फॉर लूप सिंटैक्स:</strong> <code>for %f in (...) do ...</code> (बैच फाइल में <code>%%f</code>)।</li>
+            <li><strong>पाथ सेपरेटर:</strong> Backslash (<code>\</code>), केस-इनसेंसिटिव।</li>
+            <li><strong>Unix कमांड्स:</strong> डिफ़ॉल्ट रूप से <code>ls</code>, <code>grep</code>, <code>rm</code> नहीं होते।</li>
+          </ul>
+        </div>
+
+        <div class="mini-box ps">
+          <h3>PowerShell (<code>powershell.exe</code> / <code>pwsh</code>)</h3>
+          <p>Windows का आधुनिक ऑब्जेक्ट-आधारित शेल और स्क्रिप्टिंग प्लेटफॉर्म है, जो .NET ऑब्जेक्ट्स और सिस्टम एडमिनिस्ट्रेशन के लिए बहुत ताकतवर है।</p>
+          <ul>
+            <li><strong>आउटपुट प्रकार:</strong> Objects (जैसे फाइल ऑब्जेक्ट्स, प्रोसेस ऑब्जेक्ट्स)।</li>
+            <li><strong>कमांड स्टाइल:</strong> <code>Verb-Noun</code> (जैसे <code>Get-ChildItem</code>, <code>Rename-Item</code>)।</li>
+            <li><strong>लूप सिंटैक्स:</strong> <code>Get-ChildItem ... | ForEach-Object { ... }</code>।</li>
+            <li><strong>पाथ सेपरेटर:</strong> <code>\</code> (अधिकतर जगह <code>/</code> भी काम करता है)।</li>
+          </ul>
+        </div>
+
+        <div class="mini-box bash">
+          <h3>Git Bash (<code>MINGW64</code>)</h3>
+          <p>Windows पर GNU/Linux Bash वातावरण देता है। Git वर्कफ़्लो, शेल स्क्रिप्टिंग और Linux-स्टाइल कमांड्स के लिए सबसे सुविधाजनक है।</p>
+          <ul>
+            <li><strong>आउटपुट प्रकार:</strong> Text Streams &amp; Pipes (<code>|</code>)।</li>
+            <li><strong>लूप सिंटैक्स:</strong> <code>for f in *.html; do ...; done</code>।</li>
+            <li><strong>पाथ सेपरेटर:</strong> Forward Slash (<code>/</code>), जैसे <code>~/Desktop/...</code>।</li>
+            <li><strong>Git अनुभव:</strong> ब्रांच नाम (जैसे <code>(master)</code>) प्रॉम्प्ट में दिखता है और Bash स्क्रिप्ट्स आसानी से चलती हैं।</li>
+          </ul>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>तुलना का बिंदु</th>
+            <th>Git Bash (MINGW64)</th>
+            <th>Windows CMD (<code>cmd.exe</code>)</th>
+            <th>PowerShell</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>आधार / प्रकृति</strong></td>
+            <td>Linux/Unix Bash शेल (MSYS2 / MinGW)</td>
+            <td>Legacy Windows Command Interpreter</td>
+            <td>.NET / Object-Oriented Shell &amp; Scripting Language</td>
+          </tr>
+          <tr>
+            <td><strong>पाइप (<code>|</code>) क्या भेजता है?</strong></td>
+            <td>टेक्स्ट स्ट्रीम (Text)</td>
+            <td>टेक्स्ट स्ट्रीम (Text)</td>
+            <td>Structured Objects (टेक्स्ट में भी बदला जा सकता है)</td>
+          </tr>
+          <tr>
+            <td><strong>कमेंट / वेरिएबल सिंटैक्स</strong></td>
+            <td><code># comment</code>, <code>$var</code> या <code>${var}</code></td>
+            <td><code>REM</code> या <code>::</code>, <code>%var%</code></td>
+            <td><code># comment</code>, <code>$var</code></td>
+          </tr>
+          <tr>
+            <td><strong>होम डायरेक्टरी शॉर्टकट</strong></td>
+            <td><code>~</code> (जैसे <code>~/Desktop</code>)</td>
+            <td><code>%USERPROFILE%</code></td>
+            <td><code>$HOME</code> या <code>~</code></td>
+          </tr>
+          <tr>
+            <td><strong>स्पेस वाले फोल्डर नाम</strong></td>
+            <td>Quotes <code>"..."</code> या backslash escape <code>\ </code></td>
+            <td>Quotes <code>"..."</code></td>
+            <td>Quotes <code>"..."</code> या <code>&amp;</code> call operator</td>
+          </tr>
+          <tr>
+            <td><strong>Git के साथ तालमेल</strong></td>
+            <td>बेहतरीन (ब्रांच प्रॉम्प्ट, Bash ऑटोमेशन, SSH/Git टूल्स)</td>
+            <td>Git कमांड्स चलते हैं, पर Bash लूप/कमांड्स नहीं</td>
+            <td>Git कमांड्स अच्छे चलते हैं, पर Bash सिंटैक्स अलग होता है</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 5: COMMANDS REFERENCE -->
+    <section class="card">
+      <h2 class="rose">5. सभी महत्वपूर्ण कमांड्स की सूची (Git, Git Bash, CMD और PowerShell)</h2>
+
+      <h3>A. Git और Git Bash की आवश्यक कमांड्स</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>कमांड</th>
+            <th>कार्य / विवरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>git status</code></td><td>वर्किंग डायरेक्टरी और स्टेजिंग एरिया की स्थिति दिखाता है।</td></tr>
+          <tr><td><code>git add &lt;file&gt;</code> / <code>git add .</code></td><td>बदलावों को Staging Area में जोड़ता है।</td></tr>
+          <tr><td><code>git mv &lt;old&gt; &lt;new&gt;</code></td><td>फाइल या फोल्डर को रीनेम/मूव करता है और rename को stage करता है।</td></tr>
+          <tr><td><code>git commit -m "message"</code></td><td>Staged बदलावों को संदेश के साथ Local रिपॉजिटरी में सेव करता है।</td></tr>
+          <tr><td><code>git push origin &lt;branch&gt;</code></td><td>Local कमिट्स को Remote रिपॉजिटरी (जैसे <code>master</code> या <code>main</code>) पर भेजता है।</td></tr>
+          <tr><td><code>git pull origin &lt;branch&gt;</code></td><td>Remote से नए बदलाव लाता है और Local ब्रांच में मर्ज करता है।</td></tr>
+          <tr><td><code>git fetch origin</code></td><td>बिना मर्ज किए Remote का नवीनतम डेटा डाउनलोड करता है।</td></tr>
+          <tr><td><code>git log --oneline -n 5</code></td><td>हाल के 5 कमिट्स संक्षिप्त रूप में दिखाता है।</td></tr>
+          <tr><td><code>git branch</code> / <code>git checkout -b &lt;name&gt;</code></td><td>ब्रांच सूची दिखाता है या नई ब्रांच बनाकर उस पर स्विच करता है।</td></tr>
+          <tr><td><code>git diff</code></td><td>Unstaged बदलाव दिखाता है; <code>git diff --staged</code> staged बदलाव दिखाता है।</td></tr>
+          <tr><td><code>pwd</code> / <code>ls -la</code> / <code>cd &lt;dir&gt;</code> / <code>mkdir &lt;dir&gt;</code></td><td>वर्तमान पाथ, फाइल सूची (हिडन सहित), फोल्डर बदलना, और नया फोल्डर बनाना।</td></tr>
+          <tr><td><code>rm &lt;file&gt;</code> / <code>rm -rf &lt;folder&gt;</code> / <code>cp</code> / <code>mv</code></td><td>फाइल हटाना, फोल्डर हटाना, कॉपी करना, और मूव/रीनेम करना।</td></tr>
+        </tbody>
+      </table>
+
+      <h3>B. Windows CMD की प्रमुख कमांड्स</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>कमांड</th>
+            <th>कार्य / विवरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cd</code> / <code>cd /d D:\path</code></td><td>वर्तमान डायरेक्टरी दिखाता है या ड्राइव सहित बदलता है।</td></tr>
+          <tr><td><code>dir</code></td><td>वर्तमान फोल्डर की फाइलें और सब-फोल्डर दिखाता है।</td></tr>
+          <tr><td><code>mkdir &lt;dir&gt;</code> या <code>md &lt;dir&gt;</code></td><td>नया फोल्डर बनाता है।</td></tr>
+          <tr><td><code>rmdir /s /q &lt;dir&gt;</code></td><td>फोल्डर और उसके अंदर की सभी फाइलें हटाता है।</td></tr>
+          <tr><td><code>ren &lt;old&gt; &lt;new&gt;</code> या <code>rename</code></td><td>फाइल या फोल्डर का नाम बदलता है।</td></tr>
+          <tr><td><code>copy</code> / <code>xcopy</code> / <code>robocopy</code></td><td>फाइलें या डायरेक्टरी ट्री कॉपी करता है।</td></tr>
+          <tr><td><code>move</code> / <code>del</code></td><td>फाइलें मूव करता है या फाइलें डिलीट करता है।</td></tr>
+          <tr><td><code>cls</code> / <code>type &lt;file&gt;</code> / <code>findstr "text" &lt;file&gt;</code></td><td>स्क्रीन साफ करना, फाइल कंटेंट देखना, और टेक्स्ट खोजना।</td></tr>
+          <tr><td><code>ipconfig</code> / <code>ping &lt;host&gt;</code> / <code>tasklist</code></td><td>नेटवर्क जानकारी, कनेक्टिविटी जांच, और चल रहे प्रोसेस देखना।</td></tr>
+        </tbody>
+      </table>
+
+      <h3>C. PowerShell की प्रमुख कमांड्स</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>कमांड</th>
+            <th>कार्य / विवरण</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Get-Location</code> (<code>pwd</code>) / <code>Set-Location</code> (<code>cd</code>)</td><td>वर्तमान लोकेशन देखना या बदलना।</td></tr>
+          <tr><td><code>Get-ChildItem</code> (<code>ls</code> / <code>dir</code> / <code>gci</code>)</td><td>फोल्डर की फाइलें और सब-फोल्डर ऑब्जेक्ट्स के रूप में दिखाता है।</td></tr>
+          <tr><td><code>New-Item -ItemType Directory -Name "x"</code></td><td>नया फोल्डर या फाइल बनाता है।</td></tr>
+          <tr><td><code>Rename-Item -Path "old" -NewName "new"</code></td><td>फाइल या फोल्डर का नाम बदलता है।</td></tr>
+          <tr><td><code>Copy-Item</code> / <code>Move-Item</code> / <code>Remove-Item</code></td><td>कॉपी, मूव, या डिलीट करता है (<code>-Recurse -Force</code> के साथ फोल्डर/सब-आइटम)।</td></tr>
+          <tr><td><code>Get-Content &lt;file&gt;</code> / <code>Select-String</code></td><td>फाइल पढ़ता है या पैटर्न/टेक्स्ट खोजता है।</td></tr>
+          <tr><td><code>Get-Process</code> / <code>Get-Service</code> / <code>Test-NetConnection</code></td><td>रनिंग प्रोसेस, विंडोज सर्विसेज, और नेटवर्क पोर्ट/कनेक्शन जांचता है।</td></tr>
+          <tr><td><code>ForEach-Object</code> (<code>%</code>) / <code>Where-Object</code> (<code>?</code>)</td><td>पाइपलाइन से आए ऑब्जेक्ट्स पर लूप या फ़िल्टर चलाता है।</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>जरूरी याद रखने योग्य बातें:</strong>
+        <ul>
+          <li>Bash के <code>for f in ...; do ...; done</code> और <code>${f/27NOV/26NOV}</code> को CMD में सीधे न चलाएं।</li>
+          <li>जिन फोल्डर या फाइल नामों में <strong>स्पेस</strong> हो (जैसे <code>NOVEMBER JAVA-SCRIPT</code> या <code>JAVA SCRIPT</code>), उन्हें हमेशा कोट्स <code>"..."</code> में लिखें।</li>
+          <li>बड़े या जोखिम भरे रीनेम/डिलीट से पहले <code>git status</code> और <code>git log -n 3</code> से स्थिति जरूर जांच लें।</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गिट और गिटहब संपूर्ण अल्टीमेट मास्टर गाइड</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #111827;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+            border: 1px solid #1f2937;
+        }
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+            border-bottom: 4px solid #0284c7;
+            padding-bottom: 15px;
+            font-size: 2.6rem;
+        }
+        h2 {
+            color: #f43f5e;
+            margin-top: 50px;
+            font-size: 1.8rem;
+            border-bottom: 2px dashed #f43f5e;
+            padding-bottom: 8px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+        .step-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-left: 6px solid #10b981;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: transform 0.2s;
+        }
+        .step-card:hover {
+            transform: scale(1.005);
+        }
+        .command-box {
+            background: #030712;
+            color: #4ade80;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            border: 1px solid #1f2937;
+            overflow-x: auto;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #fbbf24;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+        .visual-flow {
+            background: #1e1b4b;
+            border: 1px dashed #818cf8;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #c7d2fe;
+            margin: 15px 0;
+            font-size: 1.05rem;
+        }
+        .effect-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .local-effect {
+            background: #064e3b;
+            border-left: 4px solid #10b981;
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        .remote-effect {
+            background: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .effect-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 गिट और गिटहब संपूर्ण अल्टीमेट मास्टर गाइड</h1>
+    <div class="subtitle">पार्थ शर्मा की लाइव गिट हिस्ट्री और आधिकारिक Git SCM Cheat Sheet की सभी कमांड्स का विस्तृत, क्रमबद्ध और शुद्ध हिंदी विश्लेषण</div>
+
+    <!-- ========================================== -->
+    <!-- BHAG 1: LIVE HISTORY COMMANDS -->
+    <!-- ========================================== -->
+    <h2>भाग 1: आपकी लाइव गिट हिस्ट्री से जुड़ी सभी मुख्य कमांड्स (क्रमबद्ध)</h2>
+
+    <div class="step-card">
+        <h3>1. रिपॉजिटरी को दोबारा इनिशियलाइज करना</h3>
+        <div class="command-box">rm -rf .git && git init</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>पुरानी गिट हिस्ट्री और मर्च कॉन्फ्लिक्ट्स को साफ़ करके एक बिल्कुल नई गिट रिपॉजिटरी शुरू करने के लिए।</p>
+        <div class="visual-flow">🗑️ पुरानी .git डिलीट ──> 🔄 git init (नई शुरुआत)</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> लोकल डेटाबेस रीसेट हो गया।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>2. रिमोट ओरिजिन जोड़ना</h3>
+        <div class="command-box">git remote add origin https://github.com/erparthsharma078/HTML-CSS.git</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>लोकल प्रोजेक्ट को गिटहब की ऑनलाइन रिपॉजिटरी से जोड़ने के लिए।</p>
+        <div class="visual-flow">🔗 लोकल फोल्डर ──> 🌐 गिटहब रिमोट यूआरएल लिंक हुआ</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> रिमोट सर्वर का पता सेट हो गया।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कनेक्शन का रास्ता तैयार हुआ।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>3. अनरिलेटेड हिस्ट्री के साथ पुल करना</h3>
+        <div class="command-box">git pull origin master --allow-unrelated-histories --strategy-option theirs</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>बिना मैच करती हुई हिस्ट्री को `--allow-unrelated-histories` से जोड़ा गया और `--strategy-option theirs` से रिमोट डेटा को प्राथमिकता दी गई।</p>
+        <div class="visual-flow">📥 गिटहब डेटा डाउनलोड ──> 🤝 बिना मैच करती हिस्ट्री मिलाई गई</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> रिमोट का डेटा लोकल में सुरक्षित आया।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> सर्वर डेटा सुरक्षित रहा।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>4. नेटवर्क बफर लिमिट बढ़ाना</h3>
+        <div class="command-box">git config http.postBuffer 524288000</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>बड़े फोल्डर्स (जैसे <code>15OCTHTML-CSS</code>) को पुश करते समय नेटवर्क टाइमआउट एरर से बचने के लिए लिमिट 500MB की गई।</p>
+        <div class="visual-flow">💻 लोकल सिस्टम ──[बफर लिमिट 500MB]──> ☁️ गिटहब नेटवर्क</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> बड़े पैकेट्स भेजने की क्षमता बढ़ी।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> सर्वर बड़ी फ़ाइलें स्वीकार करने को तैयार हुआ।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>5. विशिष्ट फोल्डर को स्टेज करना</h3>
+        <div class="command-box">git add "15OCTHTML-CSS"</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>सिर्फ वांछित फोल्डर को चुनकर कमिट कतार (Staging Area) में डालने के लिए।</p>
+        <div class="visual-flow">📁 फोल्डर चुना गया ──> 📦 स्टेजिंग एरिया में रखा गया</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फोल्डर कमिट के लिए तैयार हुआ।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> अभी कोई बदलाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>6. कमिट करना</h3>
+        <div class="command-box">git commit -m "Add 15OCTHTML-CSS folder"</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>स्टेज की गई फाइलों का स्थायी स्नैपशॉट रिकॉर्ड और मैसेज दर्ज करने के लिए।</p>
+        <div class="visual-flow">📦 स्टेज्ड फाइलें ──> 📝 लोकल हिस्ट्री स्नैपशॉट बना</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> लोकल डेटाबेस में कमिट सेव हुआ।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> अभी डेटा लोकल मशीन पर है।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>7. मास्टर ब्रांच सेट करना और पुश करना</h3>
+        <div class="command-box">git branch -M master && git push -u origin master</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>ब्रांच को 'master' नाम देकर लोकल कमिट्स को गिटहब सर्वर पर भेजने के लिए।</p>
+        <div class="visual-flow">💻 लोकल कमिट ──(git push)──> ☁️ गिटहब रिपॉजिटरी लाइव</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> लोकल ब्रांच रिमोट से सिंक हुई।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> फोल्डर गिटहब पर लाइव हुआ।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>8. ग्लोबल यूजर नेम और ईमेल कॉन्फ़िगर करना</h3>
+        <div class="command-box">git config --global user.name "PARTH-SHARMA"<br>git config --global user.email "erparthsharma078@gmail.com"</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>गिटहब पर ग्रीन कॉन्ट्रिब्यूशन स्क्वेयर्स (अटेंडेंस) सही दिखाने के लिए सही ईमेल सेट करना जरूरी था।</p>
+        <div class="visual-flow">⚙️ गिट कॉन्फ़िगरेशन ──> 📧 सही ईमेल से लिंक</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> सभी नए कमिट्स पर सही नाम/ईमेल सेट हुआ।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब ने यूजर पहचानकर ग्राफ़ अपडेट किया।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>9. कमिट सुधारना और फोर्स पुश करना</h3>
+        <div class="command-box">git commit --amend --reset-author --no-edit && git push origin master --force</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>पिछले कमिट के लेखक (Author) विवरण को सुधारकर `--force` पुश के जरिए गिटहब पर अपडेट करने के लिए।</p>
+        <div class="visual-flow">🔄 लेखक ईमेल सुधरा ──(Force Push)──> 📈 गिटहब ग्राफ़ सिंक हुआ</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> पिछला कमिट डेटा अपडेट हुआ।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब पर पुराना कमिट ओवरराइट हुआ।</div>
+        </div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- BHAG 2: GIT SCM CHEAT SHEET (COMPLETE) -->
+    <!-- ========================================== -->
+    <h2>भाग 2: आधिकारिक Git SCM Cheat Sheet की सभी कमांड्स (संपूर्ण)</h2>
+
+    <!-- Getting Started -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">1. Getting Started (शुरुआत करना)</h3>
+
+    <div class="step-card">
+        <h3>नया रिपॉजिटरी शुरू करना</h3>
+        <div class="command-box">git init</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>किसी साधारण फोल्डर को गिट रिपॉजिटरी (Tracking) में बदलने के लिए।</p>
+        <div class="visual-flow">📁 नॉर्मल फोल्डर ──(git init)──> ⚙️ गिट ट्रैक्ड प्रोजेक्ट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फोल्डर के अंदर छिपा हुआ .git फोल्डर बन जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>रिपॉजिटरी क्लोन करना</h3>
+        <div class="command-box">git clone &lt;url&gt;</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>रिमोट गिटहब रिपॉजिटरी की पूरी कॉपी लोकल मशीन पर डाउनलोड करने के लिए।</p>
+        <div class="visual-flow">☁️ गिटहब सर्वर ──(git clone)──> 💻 लोकल कंप्यूटर</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> प्रोजेक्ट की पूरी फाइलें और हिस्ट्री आ जाती हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+
+    <!-- Prepare to Commit -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">2. Prepare to Commit (कमिट की तैयारी)</h3>
+
+    <div class="step-card">
+        <h3>सिंगल फाइल या बदलाव जोड़ना</h3>
+        <div class="command-box">git add &lt;file&gt;</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>किसी विशिष्ट फाइल के बदलावों को स्टेजिंग एरिया में भेजने के लिए।</p>
+        <div class="visual-flow">📝 फाइल ──(git add)──> 📦 स्टेजिंग एरिया</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल कमिट के लिए चिन्हित (Staged) हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>सभी फाइलें एक साथ जोड़ना</h3>
+        <div class="command-box">git add .</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>वर्किंग डायरेक्टरी की सभी नई और बदली हुई फाइलों को एक साथ स्टेज करने के लिए।</p>
+        <div class="visual-flow">📂 सभी फाइलें ──(git add .)──> 📦 स्टेजिंग एरिया</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> सारी फाइलें कमिट के लिए तैयार हो जाती हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>फाइल के चुनिंदा हिस्से स्टेज करना</h3>
+        <div class="command-box">git add -p</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>एक ही फाइल के अलग-अलग बदलावों में से तय करने के लिए कि किसे स्टेज करना है और किसे छोड़ना है (Interactive staging)।</p>
+        <div class="visual-flow">📄 फाइल के चंक ──(git add -p)──> 📦 आंशिक स्टेजिंग</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> केवल चुने गए कोड चंक्स ही स्टेज होते हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>फाइल मूव या रीनेम करना</h3>
+        <div class="command-box">git mv &lt;old&gt; &lt;new&gt;</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>फाइल का नाम बदलने या उसे दूसरे फोल्डर में ले जाने के साथ गिट को सूचित करने के लिए।</p>
+        <div class="visual-flow">🔄 फाइल रीनेम ──(git mv)──> 📁 नया पथ अपडेट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल का नाम बदल जाता है और ट्रैक रहता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>फाइल डिलीट करना</h3>
+        <div class="command-box">git rm &lt;file&gt;</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>वर्किंग डायरेक्टरी से फाइल हटाने और गिट को भी हटाने के लिए कहने वास्ते।</p>
+        <div class="visual-flow">🗑️ फाइल हटाई गई ──(git rm)──> 📦 इंडेक्स से भी डिलीट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल डिलीट होकर स्टेज हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>फाइल डिलीट किए बिना गिट की नजर से हटाना</h3>
+        <div class="command-box">git rm --cached &lt;file&gt;</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>फाइल आपके कंप्यूटर पर रहे, लेकिन गिट उसकी ट्रैकिंग बंद कर दे (जैसे .gitignore में जोड़ने के लिए)।</p>
+        <div class="visual-flow">👁️ ट्रैकिंग बंद ──(git rm --cached)──> 📁 फाइल लोकल सुरक्षित</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल कंप्यूटर पर रहती है पर ट्रैक होना बंद हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>फाइल अनस्टेज करना</h3>
+        <div class="command-box">git restore --staged &lt;file&gt; (या git reset &lt;file&gt;)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>गलती से स्टेज की गई फाइल को वापस अनस्टेज एरिया में लाने के लिए।</p>
+        <div class="visual-flow">📦 स्टेज्ड ──(git restore --staged)──> 📝 अनस्टेज्ड</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल कमिट कतार से बाहर आ जाती है, कोड सुरक्षित रहता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>सबकुछ अनस्टेज करना</h3>
+        <div class="command-box">git restore --staged . (या git reset)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>सभी स्टेज की गई फाइलों को एक साथ अनस्टेज करने के लिए।</p>
+        <div class="visual-flow">📦 सब स्टेज्ड ──(git restore .)──> 📝 सब अनस्टेज्ड</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> सभी फाइलें अनस्टेज हो जाती हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>स्टेटस देखना</h3>
+        <div class="command-box">git status</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>बदली हुई, नई और स्टेज फाइलों की स्थिति जांचने के लिए।</p>
+        <div class="visual-flow">🔍 स्कैन ──> 📊 स्टेटस रिपोर्ट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> टर्मिनल पर फाइलों की लिस्ट दिखती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+
+    <!-- Make Commits -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">3. Make Commits (कमिट करना)</h3>
+
+    <div class="step-card">
+        <h3>संदेश के साथ कमिट करना</h3>
+        <div class="command-box">git commit -m "message"</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>स्टेज की गई फाइलों को उनके विवरण (Message) के साथ लोकल हिस्ट्री में लॉक करने के लिए।</p>
+        <div class="visual-flow">📦 स्टेज्ड फाइलें ──(git commit -m)──> 📝 परमानेंट कमिट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> नया कमिट रिकॉर्ड बन जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>बिना git add किए सीधे ट्रैकड फाइलें कमिट करना</h3>
+        <div class="command-box">git commit -am "message"</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>जो फाइलें पहले से ट्रैकड हैं, उनके बदलावों को `git add` किए बिना सीधे कमिट करने के लिए।</p>
+        <div class="visual-flow">⚡ मॉडिफाइड फाइल ──(git commit -am)──> 📝 डायरेक्ट कमिट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइलें ऑटो-स्टेज होकर कमिट हो जाती हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+
+    <!-- Move Between Branches -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">4. Move Between Branches (ब्रांच बदलना और प्रबंधन)</h3>
+
+    <div class="step-card">
+        <h3>ब्रांच बदलना (Switch)</h3>
+        <div class="command-box">git switch &lt;name&gt; (या git checkout &lt;name&gt;)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>एक ब्रांच से दूसरी ब्रांच पर जाने के लिए।</p>
+        <div class="visual-flow">🌿 ब्रांच A ──(git switch)──> 🌿 ब्रांच B</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> वर्किंग डायरेक्टरी का कोड उस ब्रांच के अनुसार बदल जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>नई ब्रांच बनाना और उसपर जाना</h3>
+        <div class="command-box">git switch -c &lt;name&gt; (या git checkout -b &lt;name&gt;)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>नया फीचर शुरू करने के लिए एक साथ नई ब्रांच बनाने और उसपर स्विच करने के वास्ते।</p>
+        <div class="visual-flow">🌱 नई ब्रांच जनरेट ──> 🌿 उसपर स्विच</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> नई ब्रांच बनकर एक्टिव हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>ब्रांच की सूची देखना</h3>
+        <div class="command-box">git branch</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>यह देखने के लिए कि वर्तमान में कौन-कौन सी ब्रांच मौजूद हैं और आप किस पर हैं।</p>
+        <div class="visual-flow">📋 ब्रांच लिस्ट स्कैन</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> टर्मिनल पर ब्रांचों के नाम दिखते हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>ब्रांच डिलीट करना</h3>
+        <div class="command-box">git branch -d &lt;name&gt; (फोर्स डिलीट के लिए -D)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>जिस ब्रांच का काम खत्म हो गया हो, उसे अपने लोकल सिस्टम से हटाने के लिए।</p>
+        <div class="visual-flow">🗑️ ब्रांच हटाई गई</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> ब्रांच लोकल से डिलीट हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+
+    <!-- Diff Staged/Unstaged Changes -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">5. Diff Changes (बदलाव देखना)</h3>
+
+    <div class="step-card">
+        <h3>स्टेज्ड और अनस्टेज्ड सभी बदलाव देखना</h3>
+        <div class="command-box">git diff HEAD</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>अंतिम कमिट के बाद से अब तक किए गए सभी छोटे-बड़े बदलावों की तुलना करने के लिए।</p>
+        <div class="visual-flow">📊 तुलना: HEAD vs Current Code</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> कोड में हुआ अंतर (Add/Remove lines) दिखता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>केवल स्टेज किए गए बदलाव देखना</h3>
+        <div class="command-box">git diff --staged</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>यह जांचने के लिए कि जो फाइलें आपने `git add` की हैं, उनमें असल में क्या बदलाव हैं।</p>
+        <div class="visual-flow">📊 तुलना: Staged vs Last Commit</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> केवल स्टेज्ड कोड का अंतर दिखता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+
+    <!-- Discard Your Changes -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">6. Discard Your Changes (बदलाव हटाना)</h3>
+
+    <div class="step-card">
+        <h3>अन्स्टेज्ड बदलाव हटाना (Restore)</h3>
+        <div class="command-box">git restore &lt;file&gt; (या git checkout &lt;file&gt;)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>किसी फाइल में किए गए अनचाहे बदलावों को मिटाकर उसे पिछली कमिट वाली स्थिति में वापस लाने के लिए।</p>
+        <div class="visual-flow">↩️ अनचाहा कोड हटा ──> पुरानी फाइल बहाल</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल का बदला हुआ कोड रीसेट हो जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>सबकुछ हार्ड रीसेट करना</h3>
+        <div class="command-box">git reset --hard</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>लोकल डायरेक्टरी के सभी बदलावों को पूरी तरह मिटाने और आखिरी कमिट पर लौटने के लिए। (सावधानी से उपयोग करें)</p>
+        <div class="visual-flow">⚠️ सब कुछ रीसेट ──> अंतिम कमिट पर वापसी</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> सारे अनकमिटेड बदलाव स्थायी रूप से डिलीट हो जाते हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>अस्थायी रूप से बदलाव छिपाना (Stash)</h3>
+        <div class="command-box">git stash && git stash pop</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>अधूरे काम को शेल्फ में सुरक्षित रखने और बाद में वापस लाने के लिए।</p>
+        <div class="visual-flow">📦 बदलाव शेल्फ में रखे ──(pop)──> वापस लोड हुए</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> वर्किंग फोल्डर साफ़ होकर काम सुरक्षित रहता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई प्रभाव नहीं।</div>
+        </div>
+    </div>
+
+
+    <!-- Edit History -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">7. Edit History (इतिहास में सुधार)</h3>
+
+    <div class="step-card">
+        <h3>पिछले कमिट का मैसेज या फाइल सुधारना</h3>
+        <div class="command-box">git commit --amend</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>यदि पिछले कमिट में कोई फाइल छूट गई हो या मैसेज गलत हो गया हो, तो उसे सुधारने के लिए।</p>
+        <div class="visual-flow">✏️ पिछلا कमिट संशोधित हुआ</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> आखिरी कमिट अपडेट हो जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> यदि पुश कर चुके हैं, तो फोर्स पुश करना पड़ेगा।</div>
+        </div>
+    </div>
+
+
+    <!-- Push and Pull -->
+    <h3 style="color: #38bdf8; margin-top: 35px;">8. Push & Pull Changes (रिमोट सिंकिंग)</h3>
+
+    <div class="step-card">
+        <h3>रिमोट पर कोड भेजना (Push)</h3>
+        <div class="command-box">git push -u origin main (या master)</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>लोकल कमिट्स को गिटहब ऑनलाइन सर्वर पर पहली बार या नियमित रूप से अपलोड करने के लिए।</p>
+        <div class="visual-flow">💻 लोकल कमिट ──(git push)──> ☁️ गिटहब ऑनलाइन सर्वर</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> ट्रैकिंग लिंक स्थापित हो जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोड ऑनलाइन लाइव हो जाता है।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>रिमोट से कोड खींचना (Pull)</h3>
+        <div class="command-box">git pull origin main</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>गिटहब पर मौजूद नवीनतम बदलावों को अपने लोकल कंप्यूटर पर डाउनलोड और मर्ज करने के लिए।</p>
+        <div class="visual-flow">☁️ गिटहब सर्वर ──(git pull)──> 💻 लोकल कंप्यूटर अपडेट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> लोकल कोड रिमोट के बराबर अप-टू-date हो जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई बदलाव नहीं (डेटा प्राप्त होता है)।</div>
+        </div>
+    </div>
+
+    <div class="step-card">
+        <h3>कॉन्फ़िगरेशन सेट करना (Configure)</h3>
+        <div class="command-box">git config --global user.name "Name"<br>git config --global user.email "email@example.com"</div>
+        <div class="section-title">इसकी ज़रूरत क्यों पड़ी?</div>
+        <p>गिटहब पर अपनी सही पहचान और अटेंडेंस (ग्रीन स्क्वेयर्स) दर्ज कराने के लिए।</p>
+        <div class="visual-flow">⚙️ ग्लोबल यूज़र सेटिंग्स अपडेट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> सिस्टम के सभी प्रोजेक्ट्स पर पहचान सेट हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कमिट्स सही यूज़र से लिंक होते हैं।</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

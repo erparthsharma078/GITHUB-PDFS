@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गिट और गिटहब मास्टर अल्टीमेट गाइड - पार्थ शर्मा</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #030712;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #111827;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            border: 1px solid #1f2937;
+        }
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+            border-bottom: 4px solid #0284c7;
+            padding-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        h2 {
+            color: #f43f5e;
+            margin-top: 50px;
+            font-size: 1.7rem;
+            border-bottom: 2px dashed #f43f5e;
+            padding-bottom: 8px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+        .step-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-left: 6px solid #10b981;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+        .step-card:hover {
+            transform: scale(1.004);
+        }
+        .command-box {
+            background: #030712;
+            color: #4ade80;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            margin: 15px 0;
+            border: 1px solid #1f2937;
+            overflow-x: auto;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #fbbf24;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+        .visual-flow {
+            background: #1e1b4b;
+            border: 1px dashed #818cf8;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #c7d2fe;
+            margin: 15px 0;
+            font-size: 1.05rem;
+        }
+        .effect-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .local-effect {
+            background: #064e3b;
+            border-left: 4px solid #10b981;
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        .remote-effect {
+            background: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .effect-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 गिट और गिटहब मास्टर अल्टीमेट गाइड</h1>
+    <div class="subtitle">पार्थ शर्मा की सम्पूर्ण कमांड हिस्ट्री, रिमोट ट्रांसफर, अटेंडेंस फिक्सिंग और फोल्डर मैनेजमेंट का क्रमानुसार हिंदी विश्लेषण</div>
+
+    <h2>भाग 1: रिमोट कनेक्शन और फोल्डर ट्रांसफर कमांड्स</h2>
+
+    <!-- Step 1 -->
+    <div class="step-card">
+        <h3>क्रम 1: रिमोट कनेक्शन देखना</h3>
+        <div class="command-box">git remote -v</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>यह देखने के लिए कि वर्तमान में आपका लोकल फोल्डर किस ऑनलाइन गिटहब रिपॉजिटरी से जुड़ा हुआ है।</p>
+        <div class="visual-flow">🔍 लोकल फोल्डर ──(git remote -v)──> 🌐 वर्तमान रिमोट यूआरएल की जाँच</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> टर्मिनल पर फेच और पुश लिंक्स दिखाई देते हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> कोई बदलाव नहीं।</div>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+        <h3>क्रम 2: नया रिमोट यूआरएल जोड़ना</h3>
+        <div class="command-box">git remote add python-repo https://github.com/erparthsharma078/Learning-Python.git</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>HTML-CSS फोल्डर से अलग एक नई रिपॉजिटरी (Learning-Python) पर कोड भेजने के लिए नया रास्ता (python-repo) जोड़ने हेतु।</p>
+        <div class="visual-flow">🔗 लोकल फोल्डर ──> 🌐 नया रिमोट रास्ता (python-repo) जुड़ गया</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> गिट कॉन्फ़िगरेशन में नया डेस्टिनेशन जुड़ जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> लक्ष्य सर्वर तैयार हो जाता है।</div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+        <h3>क्रम 3: फोल्डर जोड़ना और कमिट करना</h3>
+        <div class="command-box">git add 13OCT2026<br>git commit -m "Add 13OCT2026 folder to new repository"<br>git branch -M master</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>विशिष्ट फोल्डर को स्टेज करने, उसका स्नैपशॉट रिकॉर्ड बनाने और ब्रांच को 'master' सेट करने के लिए।</p>
+        <div class="visual-flow">📁 फोल्डर ──(git add & commit)──> 📦 लोकल स्नैपशॉट लॉक</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइलें कमिट के रूप में सेव हो जाती हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> अभी डेटा लोकल मशीन पर रहता है।</div>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+        <h3>क्रम 4: अनरिलेटेड हिस्ट्री पुल और सफल पुश (Conflict Resolver)</h3>
+        <div class="command-box">git pull python-repo master --allow-unrelated-histories --strategy-option theirs && git push -u python-repo master</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>जब रिमोट और लोकल की हिस्ट्री अलग होती है, तब दोनों को आपस में मर्ज करके डेटा ऑनलाइन लाइव करने के लिए।</p>
+        <div class="visual-flow">📥 रिमोट पुल (मर्ज) ──(Success)──> 🚀 git push (सफलतापूर्वक लाइव)</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> दोनों रिपॉजिटरी का डेटा सिंक हो जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> फोल्डर Learning-Python पर लाइव हो जाता है।</div>
+        </div>
+    </div>
+
+    <h2>भाग 2: अटेंडेंस फिक्सिंग और ऑथर रीसेट कमांड्स</h2>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+        <h3>क्रम 5: गिट ग्लोबल यूजर और ईमेल सेट करना</h3>
+        <div class="command-box">git config --global user.name "PARTH-SHARMA"<br>git config --global user.email "erparthsharma078@gmail.com"</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>यह सुनिश्चित करने के लिए कि आपके कमिट्स पर वही नाम और ईमेल दर्ज हो जो आपके गिटहब अकाउंट से जुड़ा है, ताकि अटेंडेंस (ग्रीन स्क्वेयर्स) सही से काउंट हो।</p>
+        <div class="visual-flow">👤 यूजर प्रोफाइल ──(git config)──> 🏷️ सही ईमेल और नाम सेट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> सिस्टम पर सही ऑथर पहचान सेट हो जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब कमिट को आपके नाम से जोड़ पाता है।</div>
+        </div>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step-card">
+        <h3>क्रम 6: कमिट अमेंड और फोर्स पुश (अटेंडेंस सुधार)</h3>
+        <div class="command-box">git commit --amend --reset-author --no-edit<br>git push origin master --force</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>पिछले कमिट पर ऑथर की जानकारी रीसेट करने और `--force` के जरिए गिटहब सर्वर पर अटेंडेंस ग्राफ को रीकैलकुलेट करवाने के लिए।</p>
+        <div class="visual-flow">🔄 कमिट मॉडिफाई ──(--amend & --force)──> 📊 गिटहब कंट्रीब्यूशन ग्राफ अपडेट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> अंतिम कमिट की ऑथर डिटेल्स अपडेट हो जाती हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> सर्वर पर फोर्सफुली डेटा अपडेट होकर ग्रीन ग्राफ ट्रिगर होता है।</div>
+        </div>
+    </div>
+
+    <h2>भाग 3: रिमोट फोल्डर पुल और सिंक कमांड्स</h2>
+
+    <!-- Step 7 -->
+    <div class="step-card">
+        <h3>क्रम 7: अन्य रिपॉजिटरी से विशिष्ट फोल्डर निकालना और पुश करना</h3>
+        <div class="command-box">git fetch python-repo && git checkout python-repo/master -- 8OCT-CSS 9OCTHTML BOOTSTRAP 7-OCT-CSSMEDIA-QUERY && git add 8OCT-CSS 9OCTHTML BOOTSTRAP 7-OCT-CSSMEDIA-QUERY && git commit -m "Transfer folders" && git push origin master</div>
+        <div class="section-title">क्यों उपयोग किया गया?</div>
+        <p>`Learning-Python` रिपॉजिटरी से चुनिंदा फोल्डर (`8OCT-CSS`, `9OCTHTML`, `BOOTSTRAP`, `7-OCT-CSSMEDIA-QUERY`) को फेच करके अपने लोकल workspace में लाने और उन्हें तुरंत `HTML-CSS` रिमोट पर पुश करने के लिए।</p>
+        <div class="visual-flow">📥 फोल्डर फेच व चेकआउट ──> 📦 कमिट ──> 🚀 origin master पर पुश</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> चारों फोल्डर लोकल रिपॉजिटरी में आ जाते हैं।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> HTML-CSS रिपॉजिटरी पर सारे फोल्डर सफलताיपूर्वक लाइव हो जाते हैं।</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

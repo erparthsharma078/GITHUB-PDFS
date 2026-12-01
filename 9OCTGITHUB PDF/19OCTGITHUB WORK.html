@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गिट और गिटहब मास्टर अल्टीमेट गाइड - पार्थ शर्मा</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #ffffff;
+            color: #1f2937;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #f9fafb;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 12px;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #4b5563;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+        .step-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-left: 6px solid #10b981;
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .step-card h3 {
+            margin-top: 0;
+            color: #1f2937;
+            font-size: 1.25rem;
+        }
+        .command-box {
+            background: #111827;
+            color: #4ade80;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #d97706;
+            margin-top: 12px;
+            font-size: 1.05rem;
+        }
+        .visual-flow {
+            background: #eff6ff;
+            border: 1px dashed #3b82f6;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            color: #1e40af;
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+        .effect-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .local-effect {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            color: #065f46;
+        }
+        .remote-effect {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            color: #1e40af;
+        }
+        @media print {
+            body { padding: 0; background: #fff; }
+            .container { box-shadow: none; border: none; padding: 10px; }
+            .step-card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 गिट और गिटहब अटेंडेंस फिक्सिंग मास्टर गाइड</h1>
+    <div class="subtitle">दिनांक: 19 अक्टूबर 2026 | डेवलपर: पार्थ शर्मा</div>
+
+    <!-- Step 1 -->
+    <div class="step-card">
+        <h3>1. रिमोट और लोकल हिस्ट्री सिंक करना</h3>
+        <div class="command-box">git pull origin master --allow-unrelated-histories --strategy-option theirs && git push origin master</div>
+        <div class="section-title">क्यों उपयोग की गई?</div>
+        <p>जब लोकल और रिमोट रिपॉजिटरी की हिस्ट्री अलग-अलग होती है, तब दोनों को आपस में मर्ज करके संघर्ष (conflict) खत्म करने के लिए।</p>
+        <div class="visual-flow">📥 git pull (मर्ज) ──> 🚀 git push (लाइव अपडेट)</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> रिमोट का डेटा कंप्यूटर पर सुरक्षित आ जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> सर्वर पर कोड पूरी तरह अपडेट हो जाता है।</div>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+        <h3>2. ऑथर ईमेल सेट करना और कमिट अमेंड करना</h3>
+        <div class="command-box">git config --global user.name "PARTH-SHARMA"<br>git config --global user.email "erparthsharma078@gmail.com"<br>git commit --amend --reset-author --no-edit<br>git push origin master --force</div>
+        <div class="section-title">क्यों उपयोग की गई?</div>
+        <p>सही गिटहब ईमेल सेट करने, पिछले कमिट पर ऑथर की जानकारी सुधारने और कंट्रीब्यूशन ग्राफ (अटेंडेंस) को ट्रिगर करने के लिए।</p>
+        <div class="visual-flow">👤 ऑथर फिक्स ──(--amend)──> 🔄 --force पुश के साथ ग्राफ अपडेट</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> कमिट पर सही और सत्यापित ईमेल जुड़ जाता है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब सर्वर फोर्स अपडेट से अटेंडेंस रीकैलकुलेट करता है।</div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+        <h3>3. फाइल को हमेशा के लिए डिलीट करना (लोकल + रिमोट)</h3>
+        <div class="command-box">git rm ANKITARECALL1ST.html && git commit -m "Delete file" && git push origin master</div>
+        <div class="section-title">क्यों उपयोग की गई?</div>
+        <p>किसी विशिष्ट फाइल को लोकल फोल्डर और ऑनलाइन गिटहब रिपॉजिटरी दोनों जगहों से हमेशा के लिए हटाने के लिए।</p>
+        <div class="visual-flow">🗑️ git rm (लोकल डिलीट) ──> 📦 commit ──> ☁️ push (रिमोट डिलीट)</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल सिस्टम और गिट ट्रैकिंग से हट जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब सर्वर से फाइल रिमूव हो जाती है।</div>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+        <h3>4. केवल रिमोट (GitHub) से फाइल हटाना</h3>
+        <div class="command-box">git rm --cached ANKITARECALL1ST.html && git commit -m "Remove remote only" && git push origin master</div>
+        <div class="section-title">क्यों उपयोग की गई?</div>
+        <p>फाइल को अपने लोकल कंप्यूटर पर सुरक्षित रखते हुए केवल ऑनलाइन गिटहब रिपॉजिटरी से हटाने के लिए (`--cached` फ्लैग का उपयोग करके)।</p>
+        <div class="visual-flow">🔗 --cached फ्लैग ──> 🏠 लोकल फाइल सुरक्षित ──> ☁️ रिमोट से रिमूव</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> फाइल आपके सिस्टम पर बिल्कुल सेफ बनी रहती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब रिपॉजिटरी से फाइल हट जाती है।</div>
+        </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+        <h3>5. गिटहब कंट्रीब्यूशन ग्राफ (Attendance) ट्रिगर करना</h3>
+        <div class="command-box">echo "Attendance fix log active" > attendance.txt<br>git add attendance.txt<br>git commit -m "Direct commit for attendance update"<br>git push origin master</div>
+        <div class="section-title">क्यों उपयोग की गई?</div>
+        <p>अपनी डिफ़ॉल्ट `master` ब्रांच पर सीधे एक नया कमिट पुश करके गिटहब के सर्वर पर ग्रीन स्क्वेयर्स (अटेंडेंस) को तुरंत एक्टिव करने के लिए।</p>
+        <div class="visual-flow">⚡ attendance.txt फाइल ──> 📦 git commit ──> 🚀 git push ──> 🟩 ग्रीन ग्राफ एक्टिव</div>
+        <div class="effect-box">
+            <div class="local-effect"><strong>🏠 लोकल पर असर:</strong> एक नई `attendance.txt` फाइल जुड़ जाती है।</div>
+            <div class="remote-effect"><strong>☁️ रिमोट पर असर:</strong> गिटहब कंट्रीब्यूशन काउंटर तुरंत रीफ्रेश होकर अटेंडेंस शो कर देता है।</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

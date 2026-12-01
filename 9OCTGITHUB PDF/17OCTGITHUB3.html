@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गिट रिसेंट कमांड्स मास्टर गाइड - पार्थ शर्मा</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid #334155;
+        }
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+            border-bottom: 3px solid #0284c7;
+            padding-bottom: 15px;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+        .card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-left: 6px solid #10b981;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .command-box {
+            background: #020617;
+            color: #4ade80;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem;
+            margin: 12px 0;
+            border: 1px solid #1e293b;
+            overflow-x: auto;
+        }
+        .heading-label {
+            font-weight: bold;
+            color: #fbbf24;
+            margin-top: 12px;
+            font-size: 1.05rem;
+        }
+        .flow-text {
+            background: #1e1b4b;
+            border: 1px dashed #6366f1;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: #c7d2fe;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        .effect-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 12px;
+        }
+        .local-box {
+            background: #064e3b;
+            border-left: 4px solid #10b981;
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+        }
+        .remote-box {
+            background: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .effect-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ गिट रिसेंट कमांड्स & इफेक्ट्स गाइड</h1>
+    <div class="subtitle">पिछले 20 मिनट में चलाई गई सभी कमांड्स का क्रमबद्ध, लोकल और रिमोट प्रभाव विश्लेषण</div>
+
+    <!-- Step 1 -->
+    <div class="card">
+        <h3>क्रम 1: रिमोट से फाइल हटाना (Delete File from Remote & Local)</h3>
+        <div class="command-box">git rm ANKITARECALL1ST.html && git commit -m "Delete ANKITARECALL1ST.html file" && git push origin master</div>
+        <div class="heading-label">🎯 उपयोग (Why used?):</div>
+        <p>रिमोट गिटहब रिपॉजिटरी (`HTML-CSS`) से विशिष्ट फाइल को स्थायी रूप से हटाने के लिए।</p>
+        <div class="flow-text">🔄 प्रवाह: git rm (फाइल डिलीट) ➔ git commit (रिकॉर्ड लॉक) ➔ git push (रिमोट पर अपडेट)</div>
+        <div class="effect-grid">
+            <div class="local-box"><strong>🏠 लोकल असर:</strong> फाइल आपके कंप्यूटर और गिट ट्रैकिंग दोनों से हट जाती है।</div>
+            <div class="remote-box"><strong>☁️ रिमोट असर:</strong> गिटहब सर्वर से फाइल डिलीट हो जाती है।</div>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card">
+        <h3>क्रम 2: डिलीट हुई फाइल को पुराने कमिट से वापस लाना (Restore Deleted File)</h3>
+        <div class="command-box">git checkout HEAD~1 -- ANKITARECALL1ST.html</div>
+        <div class="heading-label">🎯 उपयोग (Why used?):</div>
+        <p>गलती से लोकल फोल्डर से उड़ी हुई फाइल को ठीक एक कदम पीछे वाले कमिट (`HEAD~1`) से निकालकर दोबारा अपने कंप्यूटर पर लाने के लिए।</p>
+        <div class="flow-text">🔄 प्रवाह: git checkout HEAD~1 ➔ पुराने कमिट से फाइल एक्सट्रैक्ट ➔ लोकल फोल्डर में रीस्टोर</div>
+        <div class="effect-box">
+            <div class="local-box"><strong>🏠 लोकल असर:</strong> फाइल सुरक्षित रूप से आपके लोकल फोल्डर में वापस आ जाती है।</div>
+            <div class="remote-box"><strong>☁️ रिमोट असर:</strong> सर्वर पर अभी कोई बदलाव नहीं होता (जब तक दुबारा पुश न किया जाए)।</div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card">
+        <h3>क्रम 3: सिंक और अनरिलेटेड हिस्ट्री मर्ज (Sync & Merge Repositories)</h3>
+        <div class="command-box">git pull origin master --allow-unrelated-histories --strategy-option theirs && git push origin master</div>
+        <div class="heading-label">🎯 उपयोग (Why used?):</div>
+        <p>जब लोकल और रिमोट की हिस्ट्री मैच नहीं करती (non-fast-forward error), तब दोनों को आपस में मर्ज करके डेटा सुरक्षित रखने के लिए।</p>
+        <div class="flow-text">🔄 प्रवाह: git pull (--allow-unrelated-histories) ➔ मर्च कम्पलीट ➔ git push origin master</div>
+        <div class="effect-grid">
+            <div class="local-box"><strong>🏠 लोकल असर:</strong> रिमोट का डेटा लोकल में मर्ज हो जाता है।</div>
+            <div class="remote-box"><strong>☁️ रिमोट असर:</strong> लेटेस्ट कोड सफलतापूर्वक सर्वर पर अपडेट हो जाता है।</div>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="card">
+        <h3>क्रम 4: ऑथर ईमेल सही करना और फोर्स पुश (Author Fix & Force Push)</h3>
+        <div class="command-box">git config --global user.name "PARTH-SHARMA"<br>git config --global user.email "erparthsharma078@gmail.com"<br>git commit --amend --reset-author --no-edit<br>git push origin master --force</div>
+        <div class="heading-label">🎯 उपयोग (Why used?):</div>
+        <p>सही गिटहब ईमेल सेट करके पिछले कमिट्स की ऑथर डिटेल्स सुधारना और ग्रीन स्क्वेयर्स (अटेंडेंस) को ट्रिगर करने के लिए।</p>
+        <div class="flow-text">🔄 प्रवाह: git config (ईमेल सेट) ➔ git commit --amend (ऑथर रीसेट) ➔ git push --force</div>
+        <div class="effect-box">
+            <div class="local-box"><strong>🏠 लोकल असर:</strong> कमिट पर आपका सही नाम और सत्यापित ईमेल जुड़ जाता है।</div>
+            <div class="remote-box"><strong>☁️ रिमोट असर:</strong> फोर्स अपडेट के जरिए गिटहब कंट्रीब्यूशन ग्राफ रीकैलकुलेट होता है।</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

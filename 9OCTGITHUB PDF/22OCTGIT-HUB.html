@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>गिट और गिटहब मास्टरक्लास - नोट्स (पार्थ शर्मा)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f6f7;
+        }
+        h1, h2, h3 {
+            color: #16a085;
+            border-bottom: 2px solid #1abc9c;
+            padding-bottom: 5px;
+        }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; }
+        .box {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: #edf2f7;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #d63031;
+        }
+        pre code {
+            background: transparent;
+            color: #e2e8f0;
+            padding: 0;
+        }
+        .diagram {
+            background: #1a202c;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            white-space: pre;
+            text-align: center;
+            font-size: 13px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>गिट और गिटहब मास्टरक्लास: अटेंडेंस और रिपॉजिटरी गाइड</h1>
+    <p style="text-align: center;"><strong>डेवलपर:</strong> पार्थ शर्मा &nbsp;|&nbsp; <strong>दिनांक:</strong> 22 अक्टूबर 2026</p>
+
+    <!-- भाग 1 -->
+    <div class="box">
+        <h2>1. गिट आर्किटेक्चर और विजुअलाइजेशन (लोकल बनाम रिमोट)</h2>
+        <p>यह समझना बेहद आवश्यक है कि हमारे लैपटॉप पर किया गया कोड गिटहब सर्वर तक कैसे पहुंचता है और दोनों में आपस में क्या संबंध है:</p>
+        <div class="diagram">
+[ आपका लैपटॉप (लोकल सिस्टम) ]               [ गिटहब सर्वर (क्लाउड / रिमोट) ]
+------------------------------               ----------------------------------
+वर्किंग डायरेक्टरी (आपकी फाइलें)                            
+       │                                            
+       ▼ (git add)                                  
+स्टेजिंग एरिया (कमिट के लिए तैयार फाइलें)               
+       │                                            
+       ▼ (git commit / --amend)                     
+लोकल गिट डेटाबेस (.git) ──(git push --force)──────► ओरिजिन रिपॉजिटरी (master)
+        </div>
+    </div>
+
+    <!-- भाग 2 -->
+    <div class="box">
+        <h2>2. गिट ईमेल और ऑथर कॉन्फ़िगरेशन (अटेंडेंस सुधारने के लिए)</h2>
+        <h3>कमांड की आवश्यकता क्यों पड़ी?</h3>
+        <p>गिटहब आपके कमिट्स को आपकी प्रोफाइल (ग्रीन स्क्वेयर / अटेंडेंस) से तभी जोड़ता है जब कमिट के अंदर की <span class="highlight">ऑथर ईमेल</span> आपके वेरिफाइड गिटहब अकाउंट की ईमेल (<code>er.parthsharma078@gmail.com</code>) से पूरी तरह मेल खाए। यदि लोकल सिस्टम पर ईमेल गलत या अलग होती है, तो कोड तो अपलोड हो जाता है लेकिन गिटहब आपकी अटेंडेंस को काउंट नहीं करता है।</p>
+        
+        <h3>कमांड्स का क्रम (Sequence):</h3>
+        <pre><code>git config user.name "erparthsharma078"
+git config user.email "er.parthsharma078@gmail.com"</code></pre>
+
+        <h3>लोकल और रिमोट पर असर (Impact):</h3>
+        <ul>
+            <li><strong>लोकल असर:</strong> आपके कंप्यूटर पर मौजूद रिपॉजिटरी की <code>.git/config</code> फाइल में आपकी सही पहचान स्थायी रूप से सेट हो जाती है।</li>
+            <li><strong>रिमोट असर:</strong> इस कमांड से रिमोट (गिटहब) पर सीधा कोई बदलाव नहीं होता, यह केवल आने वाले नए कमिट्स के लिए आधार तैयार करता है।</li>
+        </ul>
+    </div>
+
+    <!-- भाग 3 -->
+    <div class="box">
+        <h2>3. बैकडेटिंग कमिट्स (17 से 20 अक्टूबर की पुरानी अटेंडेंस लगाने के लिए)</h2>
+        <h3>कमांड की आवश्यकता क्यों पड़ी?</h3>
+        <p>गिटहब का कंट्रीब्यूशन ग्राफ <strong>कमिट की सटीक टाइमस्टॉप (तारीख)</strong> के हिसाब से ग्रीन स्क्वेयर बनाता है। हमने कोडिंग 17, 18, 19 और 20 अक्टूबर को की थी, लेकिन कमिट्स आज की तारीख में हो रहे थे जिसकी वजह से पुराने दिन खाली दिख रहे थे। इसलिए हमने गिट के आंतरिक वेरिएबल्स का उपयोग करके पुरानी हिस्ट्री की तारीखों को ओवरराइड किया।</p>
+        
+        <h3>कमांड्स का क्रम (एक ही बार में चलाने के लिए):</h3>
+        <pre><code>cd ~/Desktop/"HTML-CSS" && \
+GIT_COMMITTER_DATE="2026-10-17T12:00:00" git commit --amend --date="2026-10-17T12:00:00" --no-edit && \
+GIT_COMMITTER_DATE="2026-10-18T12:00:00" git commit --amend --date="2026-10-18T12:00:00" --no-edit && \
+GIT_COMMITTER_DATE="2026-10-19T12:00:00" git commit --amend --date="2026-10-19T12:00:00" --no-edit && \
+GIT_COMMITTER_DATE="2026-10-20T12:00:00" git commit --amend --date="2026-10-20T12:00:00" --no-edit && \
+git push origin master --force</code></pre>
+
+        <h3>लोकल और रिमोट पर असर (Impact):</h3>
+        <ul>
+            <li><strong>लोकल असर:</strong> आपके कंप्यूटर के लोकल डेटाबेस में पुराने कमिट्स की तारीखें बदलकर 17, 18, 19 और 20 अक्टूबर सेट हो गईं।</li>
+            <li><strong>रिमोट असर:</strong> जब आपने <code>--force</code> पुश किया, तो गिटहब सर्वर की पुरानी हिस्ट्री ओवरराइड हो गई और सर्वर को 17 से 22 अक्टूबर तक की वैध तारीखें मिल गईं, जिससे अब गिटहब आपके ग्राफ में ग्रीन स्क्वेयर दिखाने लगा है।</li>
+        </ul>
+    </div>
+
+    <!-- भाग 4 -->
+    <div class="box">
+        <h2>4. अलग रिमोट रिपॉजिटरी बनाना ("JAVA SCRIPT" फोल्डर के लिए)</h2>
+        <h3>कमांड की आवश्यकता क्यों पड़ी?</h3>
+        <p>आपको <code>HTML-CSS</code> मुख्य रिपॉजिटरी के अंदर बने हुए <code>JAVA SCRIPT</code> फोल्डर को एक बिल्कुल स्वतंत्र (अलग) गिटहब रिपॉजिटरी पर भेजकर अलग से प्रबंधित (manage) करना था।</p>
+        
+        <h3>कमांड्स का क्रम (एक ही बार में चलाने के लिए):</h3>
+        <pre><code>cd ~/Desktop/"HTML-CSS"/"JAVA SCRIPT" && \
+git init && \
+git add . && \
+git commit -m "Initial commit for JAVA SCRIPT folder" && \
+git branch -M master && \
+git remote add origin https://github.com/erparthsharma078/JAVA-SCRIPT.git && \
+git push -u origin master --force</code></pre>
+
+        <h3>लोकल और रिमोट पर असर (Impact):</h3>
+        <ul>
+            <li><strong>लोकल असर:</strong> <code>JAVA SCRIPT</code> फोल्डर के अंदर एक नया <code>.git</code> फोल्डर इनिशियलाइज हो गया, यानी अब वह फोल्डर खुद में एक स्वतंत्र लोकल रिपॉजिटरी बन चुका है।</li>
+            <li><strong>रिमोट असर:</strong> गिटहब पर <code>JAVA-SCRIPT</code> नाम की एक नई रिमोट रिपॉजिटरी बन गई और आपकी सारी जावास्क्रिप्ट फाइलें वहां सुरक्षित रूप से अपलोड हो गईं।</li>
+        </ul>
+    </div>
+
+</body>
+</html>

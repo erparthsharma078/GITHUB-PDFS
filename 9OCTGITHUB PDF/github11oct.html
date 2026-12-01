@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Git Commands Master Guide - 10 Oct Work</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #2c3e50; background: #f8f9fa; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 35px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #16a085; background: #eef9f6; padding: 10px 15px; border-left: 5px solid #16a085; border-radius: 4px; margin-top: 30px; }
+        h3 { color: #d35400; margin-bottom: 5px; }
+        .btn-download { display: block; width: 220px; margin: 0 auto 25px auto; padding: 12px; background: #27ae60; color: white; text-align: center; font-weight: bold; font-size: 16px; border-radius: 25px; cursor: pointer; border: none; }
+        .btn-download:hover { background: #219150; }
+        .code-box { background: #1e1e1e; color: #00ff66; padding: 12px 15px; border-radius: 6px; font-family: Consolas, monospace; overflow-x: auto; margin: 8px 0; }
+        .card { border: 1px solid #e1e1e1; background: #fafafa; padding: 18px; margin-bottom: 20px; border-radius: 6px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+        .local { background: #eef6fc; padding: 10px; border-left: 4px solid #3498db; border-radius: 4px; }
+        .remote { background: #fef5ed; padding: 10px; border-left: 4px solid #e67e22; border-radius: 4px; }
+        .diagram { text-align: center; background: #f1f5f9; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; margin: 20px 0; }
+        @media print { .btn-download { display: none; } body { padding: 0; background: white; } .container { box-shadow: none; padding: 0; width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <button class="btn-download" onclick="window.print()">📄 PDF डाउनलोड करें</button>
+
+    <div class="container">
+        <h1>Git Commands & Local/Remote Effect Guide (हिंदी)</h1>
+        <p>इस गाइड में 10 अक्टूबर के आपके गिट कार्यों, कमांड्स और उनके प्रभावों को विजुअल डायग्राम के साथ समझाया गया है।</p>
+
+        <h2>1. Git Architecture Flow (डेटा प्रवाह)</h2>
+        <div class="diagram">
+            <svg viewBox="0 0 750 150" width="100%" height="140" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="35" width="140" height="70" rx="6" fill="#e74c3c" />
+                <text x="90" y="65" fill="white" font-weight="bold" text-anchor="middle">Working Dir</text>
+                <text x="90" y="85" fill="white" font-size="11" text-anchor="middle">(10OCTHTML-CSS)</text>
+
+                <path d="M 160 70 L 210 70" stroke="#2c3e50" stroke-width="3" />
+                <text x="185" y="60" fill="#2c3e50" font-size="11" font-weight="bold" text-anchor="middle">git add</text>
+
+                <rect x="210" y="35" width="140" height="70" rx="6" fill="#f39c12" />
+                <text x="280" y="65" fill="white" font-weight="bold" text-anchor="middle">Staging Area</text>
+                <text x="280" y="85" fill="white" font-size="11" text-anchor="middle">(Index)</text>
+
+                <path d="M 350 70 L 400 70" stroke="#2c3e50" stroke-width="3" />
+                <text x="375" y="60" fill="#2c3e50" font-size="11" font-weight="bold" text-anchor="middle">git commit</text>
+
+                <rect x="400" y="35" width="140" height="70" rx="6" fill="#27ae60" />
+                <text x="470" y="65" fill="white" font-weight="bold" text-anchor="middle">Local Repo</text>
+                <text x="470" y="85" fill="white" font-size="11" text-anchor="middle">(.git saved)</text>
+
+                <path d="M 540 70 L 590 70" stroke="#2c3e50" stroke-width="3" />
+                <text x="565" y="60" fill="#2c3e50" font-size="11" font-weight="bold" text-anchor="middle">git push</text>
+
+                <rect x="590" y="35" width="140" height="70" rx="6" fill="#2980b9" />
+                <text x="660" y="65" fill="white" font-weight="bold" text-anchor="middle">GitHub</text>
+                <text x="660" y="85" fill="white" font-size="11" text-anchor="middle">(Origin Master)</text>
+            </svg>
+        </div>
+
+        <h2>2. आपके द्वारा उपयोग किए गए कमांड्स का विश्लेषण</h2>
+
+        <div class="card">
+            <h3>1. git add "10OCTHTML-CSS"</h3>
+            <p><strong>उपयोग:</strong> फोल्डर को कमिट के लिए ट्रैक करने हेतु स्टेजिंग एरिया में डालना।</p>
+            <div class="code-box">git add "10OCTHTML-CSS"</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> फाइलें इंडेक्स में जुड़ जाती हैं।</div>
+                <div class="remote"><strong>Remote:</strong> कोई प्रभाव नहीं।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>2. git commit -m "my work of 10 OCT 2026"</h3>
+            <p><strong>उपयोग:</strong> लोकल मशीन पर सेव-पॉइंट (Snapshot) बनाना।</p>
+            <div class="code-box">git commit -m "my work of 10 OCT 2026"</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> नया कमिट ID (<code>68d86ce</code>) बनता है। ब्रांच रिमोट से 1 कमिट आगे हो जाती है।</div>
+                <div class="remote"><strong>Remote:</strong> कोई प्रभाव नहीं।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>3. git push origin master</h3>
+            <p><strong>उपयोग:</strong> लोकल कमिट्स को गिटहब पर ऑनलाइन अपलोड करना।</p>
+            <div class="code-box">git push origin master</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> लोकल रिपॉजिटरी गिटहब के साथ पूरी तरह सिंक हो जाती है।</div>
+                <div class="remote"><strong>Remote:</strong> गिटहब पर <a href="https://github.com/erparthsharma078/HTML-CSS">HTML-CSS</a> रिपॉजिटरी में <strong>10OCTHTML-CSS</strong> फोल्डर लाइव हो जाता है।</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

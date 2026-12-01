@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Git Commands Guide in Hindi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            background: #ecf0f1;
+            padding: 8px 12px;
+            border-left: 5px solid #3498db;
+            border-radius: 3px;
+        }
+        h3 {
+            color: #d35400;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #c7254e;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+        }
+        .command-box {
+            border: 1px solid #e1e1e1;
+            background: #fafafa;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .btn-download {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            font-size: 16px;
+        }
+        .btn-download:hover {
+            background-color: #219150;
+        }
+        @media print {
+            .btn-download {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-download" onclick="window.print()">📄 PDF डाउनलोड करें</button>
+
+    <div class="container">
+        <h1>Git Commands & Architecture Guide (हिंदी में)</h1>
+        
+        <h2>1. Git Architecture (डाटा प्रवाह)</h2>
+        <pre>
++-----------------------------------------------------------------------------------+
+|                                  LOCAL MACHINE                                    |
+|                                                                                   |
+|  +--------------------+       +--------------------+       +-------------------+  |
+|  |    Working Tree    | ----> |   Staging Area     | ----> | Local Repository  |  |
+|  | (Your Folder/Files)|  add  |    (The Index)     | commit|   (Head/Master)   |  |
+|  +--------------------+       +--------------------+       +-------------------+  |
++----------------------------------------------------------------------|------------+
+                                                                       |
+                                                                  git push
+                                                                       |
+                                                                       v
+                                                             +-------------------+
+                                                             | Remote Repository |
+                                                             |     (GitHub)      |
+                                                             +-------------------+
+        </pre>
+
+        <h2>2. सभी Git Commands और उनका उपयोग</h2>
+
+        <div class="command-box">
+            <h3>1. git init</h3>
+            <p><strong>उपयोग:</strong> अपने लोकल फोल्डर को Git Repository में बदलने के लिए नया खाली Git ढांचा (.git folder) बनाता है।</p>
+            <p><strong>Local असर:</strong> फोल्डर के अंदर छिपा हुआ <code>.git</code> फोल्डर बनता है।</p>
+            <p><strong>Remote असर:</strong> कोई असर नहीं।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>2. git add [Folder/File]</h3>
+            <p><strong>उपयोग:</strong> फाइलों या फोल्डरों को Staging Area (इंतजार सूची) में जोड़ता है।</p>
+            <p><strong>Local असर:</strong> फाइलें Commit होने के लिए तैयार हो जाती हैं।</p>
+            <p><strong>Remote असर:</strong> कोई असर नहीं।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>3. git commit -m "Your Message"</h3>
+            <p><strong>उपयोग:</strong> Staging Area में मौजूद फाइलों का एक लोकल Snapshot (Save Point) बनाता है।</p>
+            <p><strong>Local असर:</strong> Local Repository में नया commit जुड़ता है।</p>
+            <p><strong>Remote असर:</strong> कोई असर नहीं।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>4. git remote add origin [URL]</h3>
+            <p><strong>उपयोग:</strong> आपके लोकल Git को GitHub के ऑनलाइन Repository का पता (URL) बताता है।</p>
+            <p><strong>Local असर:</strong> <code>.git/config</code> में origin नाम से URL जुड़ जाता है।</p>
+            <p><strong>Remote असर:</strong> कोई असर नहीं।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>5. git pull origin main --allow-unrelated-histories</h3>
+            <p><strong>उपयोग:</strong> GitHub की फ़ाइलों को लोकल मशीन में खींचकर आपस में मर्ज करता है, भले ही इतिहास अलग हो।</p>
+            <p><strong>Local असर:</strong> Remote की फाइलें लोकल में Download होकर मर्ज होती हैं।</p>
+            <p><strong>Remote असर:</strong> Remote से डाटा सिंक होता है।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>6. git branch -M main</h3>
+            <p><strong>उपयोग:</strong> वर्तमान Local Branch का नाम बदलकर <code>main</code> करना।</p>
+            <p><strong>Local असर:</strong> ब्रांच का नाम बदल जाता है।</p>
+            <p><strong>Remote असर:</strong> कोई असर नहीं।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>7. Nested Git Repository Fix (Embedded Git हटाना)</h3>
+            <pre>rm -rf folder_name/.git
+git rm --cached folder_name
+git add .
+git commit -m "Fixed embedded git"
+git push origin master</pre>
+            <p><strong>उपयोग:</strong> अंदरूनी फोल्डर के छुपे हुए Git ट्रैकर को हटाकर उसे एक सामान्य फोल्डर बनाना।</p>
+            <p><strong>Local & Remote असर:</strong> Folder सुचारू रूप से GitHub पर ट्रैक होने लगता है।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>8. Remote Branch Deletion</h3>
+            <pre>git branch -d main
+git push origin --delete main</pre>
+            <p><strong>उपयोग:</strong> Local और Remote (GitHub) दोनों जगह से बिना उपयोग वाली ब्रांच को डिलीट करना।</p>
+            <p><strong>Remote असर:</strong> GitHub से <code>main</code> ब्रांच हमेशा के लिए हट जाती है।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>9. git rm --cached [FileName]</h3>
+            <p><strong>उपयोग:</strong> किसी फाइल को Git Tracking से हटाना ताकि वह GitHub से हट जाए पर कंप्यूटर पर सुरक्षित रहे।</p>
+            <p><strong>Local असर:</strong> फाइल आपके कंप्यूटर पर रहेगी, पर Git उसे ट्रैक नहीं करेगा।</p>
+        </div>
+
+        <div class="command-box">
+            <h3>10. Chained Rename Technique (Windows Case-Sensitivity Fix)</h3>
+            <pre>git mv 1octcss 1octcss_temp && git mv 1octcss_temp 1OCTCSS</pre>
+            <p><strong>उपयोग:</strong> Windows OS में फोल्डर का नाम Capitalize (Uppercase) करने के लिए <code>&&</code> और <code>_temp</code> नाम का उपयोग करके Git को केस चेंज समझने पर मजबूर करना।</p>
+            <p><strong>Local & Remote असर:</strong> Folder का नाम सफ़लतापूर्वक Uppercase में बदल जाता है।</p>
+        </div>
+
+        <h2>3. प्रिंट / PDF बनाने के निर्देश</h2>
+        <p>1. ऊपर बने हरा रंग के <strong>"PDF डाउनलोड करें"</strong> बटन पर क्लिक करें।</p>
+        <p>2. Chrome Print विंडो में Destination को <strong>"Save as PDF"</strong> चुनें और सेव कर लें।</p>
+    </div>
+
+</body>
+</html>

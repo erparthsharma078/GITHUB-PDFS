@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Git Commands & Architecture Master Guide</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #2c3e50; background: #f8f9fa; margin: 0; padding: 20px; }
+        .container { max-width: 950px; margin: 0 auto; background: #fff; padding: 35px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #16a085; background: #eef9f6; padding: 10px 15px; border-left: 5px solid #16a085; border-radius: 4px; margin-top: 30px; }
+        h3 { color: #d35400; margin-bottom: 5px; }
+        .btn-download { display: block; width: 220px; margin: 0 auto 25px auto; padding: 12px; background: #27ae60; color: white; text-align: center; font-weight: bold; font-size: 16px; border-radius: 25px; cursor: pointer; border: none; }
+        .btn-download:hover { background: #219150; }
+        .code-box { background: #1e1e1e; color: #00ff66; padding: 12px 15px; border-radius: 6px; font-family: Consolas, monospace; overflow-x: auto; margin: 8px 0; }
+        .card { border: 1px solid #e1e1e1; background: #fafafa; padding: 18px; margin-bottom: 20px; border-radius: 6px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+        .local { background: #eef6fc; padding: 10px; border-left: 4px solid #3498db; border-radius: 4px; }
+        .remote { background: #fef5ed; padding: 10px; border-left: 4px solid #e67e22; border-radius: 4px; }
+        .diagram { text-align: center; background: #f1f5f9; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; margin: 20px 0; }
+        @media print { .btn-download { display: none; } body { padding: 0; background: white; } .container { box-shadow: none; padding: 0; width: 100%; } }
+    </style>
+</head>
+<body>
+
+    <button class="btn-download" onclick="window.print()">📄 Save as PDF</button>
+
+    <div class="container">
+        <h1>Git Commands & Architecture Guide (Hindi)</h1>
+        <p>इस गाइड में आपकी पूरी Git Bash यात्रा, कमांड्स की व्याख्या, Single-Shot तकनीकों और Local vs Remote रिपॉजिटरी पर पड़ने वाले असर को समझाया गया है।</p>
+
+        <h2>1. Git Lifecycle & Architecture (विजुअल फ्लो)</h2>
+        <div class="diagram">
+            <svg viewBox="0 0 750 160" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="40" width="140" height="80" rx="6" fill="#e74c3c" />
+                <text x="90" y="75" fill="white" font-weight="bold" text-anchor="middle">Working Dir</text>
+                <text x="90" y="95" fill="white" font-size="11" text-anchor="middle">(Local Files)</text>
+
+                <path d="M 160 80 L 210 80" stroke="#2c3e50" stroke-width="3" />
+                <text x="185" y="70" fill="#2c3e50" font-size="11" font-weight="bold" text-anchor="middle">git add</text>
+
+                <rect x="210" y="40" width="140" height="80" rx="6" fill="#f39c12" />
+                <text x="280" y="75" fill="white" font-weight="bold" text-anchor="middle">Staging Area</text>
+                <text x="280" y="95" fill="white" font-size="11" text-anchor="middle">(Index)</text>
+
+                <path d="M 350 80 L 400 80" stroke="#2c3e50" stroke-width="3" />
+                <text x="375" y="70" fill="#2c3e50" font-size="11" font-weight="bold" text-anchor="middle">git commit</text>
+
+                <rect x="400" y="40" width="140" height="80" rx="6" fill="#27ae60" />
+                <text x="470" y="75" fill="white" font-weight="bold" text-anchor="middle">Local Repo</text>
+                <text x="470" y="95" fill="white" font-size="11" text-anchor="middle">(.git folder)</text>
+
+                <path d="M 540 80 L 590 80" stroke="#2c3e50" stroke-width="3" />
+                <text x="565" y="70" fill="#2c3e50" font-size="11" font-weight="bold" text-anchor="middle">git push</text>
+
+                <rect x="590" y="40" width="140" height="80" rx="6" fill="#2980b9" />
+                <text x="660" y="75" fill="white" font-weight="bold" text-anchor="middle">GitHub Repo</text>
+                <text x="660" y="95" fill="white" font-size="11" text-anchor="middle">(Remote)</text>
+            </svg>
+        </div>
+
+        <h2>2. प्रयोग किए गए सभी Commands एवं उनका प्रभाव</h2>
+
+        <div class="card">
+            <h3>1. git checkout master</h3>
+            <p><strong>उपयोग:</strong> Working directory को <code>master</code> ब्रांच पर स्विच करना।</p>
+            <div class="code-box">git checkout master</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> आपकी local files <code>master</code> ब्रांच के हिसाब से बदल जाती हैं।</div>
+                <div class="remote"><strong>Remote:</strong> कोई बदलाव नहीं।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>2. git branch -d main & git push origin --delete main</h3>
+            <p><strong>उपयोग:</strong> पुरानी/अनावश्यक <code>main</code> ब्रांच को लोकल और GitHub दोनों से डिलीट करना।</p>
+            <div class="code-box">git branch -d main && git push origin --delete main</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> Local <code>main</code> ब्रांच का पॉइंटर हट जाता है।</div>
+                <div class="remote"><strong>Remote:</strong> GitHub से <code>main</code> नाम की ऑनलाइन ब्रांच डिलीट हो जाती है।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>3. git rm --cached [FileName]</h3>
+            <p><strong>उपयोग:</strong> किसी फाइल को Git tracking से हटाना ताकि वह GitHub से डिलीट हो जाए लेकिन PC पर सुरक्षित रहे।</p>
+            <div class="code-box">git rm --cached ANKITARECALL1ST.html</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> फाइल कंप्यूटर पर रहती है पर Staging Area में 'Deleted' मार्क होती है।</div>
+                <div class="remote"><strong>Remote:</strong> Push करने के बाद GitHub से हट जाती है।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>4. git mv (Safe Relocation / Move File)</h3>
+            <p><strong>उपयोग:</strong> फाइलों को बिना हिस्ट्री खोए नए फोल्डर में मूव करना।</p>
+            <div class="code-box">git mv index.html 1OCTHTML/</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> फाइल <code>1OCTHTML</code> फोल्डर में चली जाती है।</div>
+                <div class="remote"><strong>Remote:</strong> Push के बाद GitHub पर फाइल नए फोल्डर के अंदर दिखने लगती है।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>5. Submodule / Embedded Git Repository Fix</h3>
+            <p><strong>उपयोग:</strong> अनजाने में बने embedded <code>.git</code> (Submodule) को हटाकर नॉर्मल फोल्डर बनाना (जैसे <code>7-OCT-CSSMEDIA-QUERY</code>)।</p>
+            <div class="code-box">rm -rf 7-OCT-CSSMEDIA-QUERY/.git && git rm --cached 7-OCT-CSSMEDIA-QUERY && git add 7-OCT-CSSMEDIA-QUERY && git commit -m "Fix submodule" && git push origin master</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> फोल्डर के अंदर का <code>.git</code> हटता है और फाइलें नॉर्मल ट्रैक होने लगती हैं।</div>
+                <div class="remote"><strong>Remote:</strong> GitHub पर अन-क्लिकेबल लिंक की जगह नॉर्मल क्लिक करने योग्य फोल्डर बन जाता है।</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>6. Case-Sensitive Two-Step Rename (`_temp` Trick)</h3>
+            <p><strong>उपयोग:</strong> Windows में फोल्डर का नाम Uppercase (जैसे <code>8oct-css</code> ➔ <code>8OCT-CSS</code>) में बदलने के लिए।</p>
+            <div class="code-box">git mv 8oct-css 8oct-css_temp && git mv 8oct-css_temp 8OCT-CSS && git commit -m "Rename" && git push origin master</div>
+            <div class="grid">
+                <div class="local"><strong>Local:</strong> Windows सिस्टम अस्थायी नाम के जरिए नए कैपिटल नाम को रजिस्टर करता है।</div>
+                <div class="remote"><strong>Remote:</strong> GitHub पर [HTML-CSS Repository](https://github.com/erparthsharma078/HTML-CSS) में फोल्डर का नाम बदलकर UPPERCASE हो जाता है।</div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

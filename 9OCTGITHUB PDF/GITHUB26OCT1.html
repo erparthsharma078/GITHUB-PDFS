@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गिट और गिटहब निर्देशिका - संपूर्ण मार्गदर्शिका</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .box {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #c7254e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .flowchart {
+            background: #eef2f3;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>गिट और गिटहब कमांड्स की संपूर्ण मार्गदर्शिका</h1>
+    <p style="text-align: center; color: #666;">विषय: केवल चुनिंदा फाइलों (`26OCT` एचटीएमएल फाइलें और पीडीएफ) को रिमोट रिपॉजिटरी <code>JAVA-SCRIPT</code> में भेजना</p>
+
+    <div class="box">
+        <h2>१. आवश्यकता क्यों पड़ी? (Requirement)</h2>
+        <p>जब हमने पहली बार <code>git add .</code> कमांड चलाई थी, तब फोल्डर की सभी फाइलें (फालतू फाइलें भी) स्टेजिंग एरिया में चली गई थीं और कमिट हो गई थीं। लेकिन हमारी मुख्य आवश्यकता यह थी कि:</p>
+        <ul>
+            <li>फोल्डर की सारी फालतू फाइलें नहीं भेजनी थीं।</li>
+            <li>केवल वही विशिष्ट फाइलें भेजनी थीं जो आज की पढ़ाई से जुड़ी हैं (जैसे <code>26OCT1.html</code> से <code>26OCT9.html</code> और <code>JavaScript-String-Methods-Quick-Guide.pdf</code>)।</li>
+            <li>पुराने गलत कमिट को हटाकर केवल जरूरी फाइलों का एक नया और साफ-सुथरा कमिट बनाना था।</li>
+        </ul>
+    </div>
+
+    <div class="box">
+        <h2>२. कमांड का क्रम और फ्लोचार्ट (Command Sequence & Flowchart)</h2>
+        <p>आइए देखते हैं कि किस क्रम में कमांड्स को चलाया गया और उनका प्रवाह कैसा रहा:</p>
+        <div class="flowchart">
+[लोकल फोल्डर: JAVA SCRIPT] 
+       │
+       ├── १. git remote set-url origin [URL]  (रिमोट कनेक्शन को ठीक किया)
+       ├── २. git reset --soft HEAD~1         (गलत कमिट को पूर्ववत किया, फाइलें सुरक्षित रखीं)
+       ├── ३. git reset                       (सभी फाइलों को अनस्टेज किया)
+       ├── ४. git add 26OCT*.html ...         (केवल जरूरी फाइलों को चुना/स्टेज किया)
+       ├── ५. git commit -m "..."             (चुनी गई फाइलों का नया साफ कमिट बनाया)
+       └── ६. git push -f origin master       (रिमोट रिपॉजिटरी पर फोर्स पुश किया)
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>३. कमांड्स का विवरण और लोकल/रिमोट पर उनका असर</h2>
+        <table>
+            <tr>
+                <th>कमांड (Command)</th>
+                <th>क्यों चलाई गई? (आवश्यकता)</th>
+                <th>लोकल रिपॉजिटरी पर असर</th>
+                <th>रिमोट रिपॉजिटरी पर असर</th>
+            </tr>
+            <tr>
+                <td><code>git remote set-url origin &lt;url&gt;</code></td>
+                <td>पहले त्रुटि (error) आ रही थी कि रिमोट ओरिजिन पहले से मौजूद है, इसलिए सही यूआरएल (URL) सेट करने के लिए।</td>
+                <td>लोकल गिट कॉन्फ़िगरेशन में रिमोट का सही पथ अपडेट हो गया।</td>
+                <td>कोई सीधा असर नहीं, केवल कनेक्शन स्थापित हुआ।</td>
+            </tr>
+            <tr>
+                <td><code>git reset --soft HEAD~1</code></td>
+                <td>पिछले गलत कमिट को हटाने के लिए, लेकिन लोकल कोड या फाइलों को डिलीट किए बिना सुरक्षित रखने के लिए।</td>
+                <td>अंतिम कमिट पूर्ववत (undo) हो गया और फाइलें वर्किंग डायरेक्टरी में वापस आ गईं।</td>
+                <td>रिमोट पर अभी कोई बदलाव नहीं हुआ।</td>
+            </tr>
+            <tr>
+                <td><code>git reset</code></td>
+                <td>स्टेज की गई फाइलों को पूरी तरह अनस्टेज करके एक नई शुरुआत करने के लिए।</td>
+                <td>सभी फाइलें अनस्टेज हो गईं (हरे रंग से सामान्य स्थिति में आ गईं)।</td>
+                <td>कोई असर नहीं हुआ।</td>
+            </tr>
+            <tr>
+                <td><code>git add 26OCT*.html ...</code></td>
+                <td>सारी फाइलों के बजाय <b>केवल विशिष्ट फाइलों</b> (`26OCT` वाली एचटीएमएल फाइलें और पीडीएफ) का चयन करने के लिए।</td>
+                <td>केवल वे १० विशिष्ट फाइलें स्टेजिंग एरिया में जुड़ गईं, बाकी छूट गईं[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]。</td>
+                <td>कोई असर नहीं हुआ।</td>
+            </tr>
+            <tr>
+                <td><code>git commit -m "..."</code></td>
+                <td>चयनित फाइलों को एक नए और साफ कमिट संदेश के साथ पैक करने के लिए।</td>
+                <td>लोकल रिपॉजिटरी पर एक नया साफ कमिट बन गया।</td>
+                <td>अभी तक केवल लोकल स्तर पर बदलाव हुआ।</td>
+            </tr>
+            <tr>
+                <td><code>git push -f origin master</code></td>
+                <td>लोकल कमिट को गिटहब पर <code>JAVA-SCRIPT</code> रिपॉजिटरी की मास्टर ब्रांच पर सफलताપूर्वक अपलोड करने के लिए (फोर्स फ्लैग `-f` पुरानी हिस्ट्री को ओवरराइट करने के लिए उपयोग हुआ)।</td>
+                <td>लोकल ब्रांच रिमोट के साथ पूरी तरह सिंक हो गई।</td>
+                <td>रिमोट गिटहब रिपॉजिटरी पर केवल वही १० जरूरी फाइलें अपलोड हुईं जो हमें चाहिए थीं[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]。</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box">
+        <h2>४. सारांश (Summary)</h2>
+        <p>इस प्रकार हमने बिना किसी फालतू फाइल को जोड़े, अपनी सटीक १० जरूरी फाइलों को <a href="https://github.com/erparthsharma078/JAVA-SCRIPT">erparthsharma078/JAVA-SCRIPT</a> रिपॉजिटरी पर सफलताપूर्वक भेज दिया है[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]!</p>
+    </div>
+
+</body>
+</html>
